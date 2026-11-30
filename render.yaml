@@ -1,0 +1,36 @@
+services:
+  - type: web
+    name: portal-desa-backend
+    runtime: node
+    plan: free
+    rootDir: Backend
+    buildCommand: npm ci && npx prisma generate && npx prisma migrate deploy
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        value: https://ahnafaji.github.io
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: portal-desa
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: SUPER_ADMIN_NAME
+        value: Administrator Pemdes Tambakrigadung
+      - key: SUPER_ADMIN_USERNAME
+        value: admin
+      - key: SUPER_ADMIN_EMAIL
+        value: admin@tambakrigadung.desa.id
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false
