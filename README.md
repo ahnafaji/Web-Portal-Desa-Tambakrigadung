@@ -119,18 +119,6 @@ Akses aplikasi di `http://localhost:3000` (atau port yang sesuai).
 
 ---
 
-## ☁️ Deploy ke GitHub Pages dan Render
-
-Frontend dipublikasikan di GitHub Pages, sedangkan backend Express berjalan sebagai Web Service Render. Konfigurasi backend ada di `render.yaml`, dan workflow frontend ada di `.github/workflows/deploy-frontend.yml`.
-
-1. Siapkan project Supabase untuk PostgreSQL dan Storage bucket `portal-desa`.
-2. Di Render, buat Blueprint dari repository ini dan isi semua environment variable yang diminta. Jangan masukkan secret ke Git.
-3. Setelah backend aktif, atur GitHub repository variable `VITE_API_URL` dengan URL backend yang diakhiri `/api/v1`.
-4. Di **Settings → Pages**, pilih source **GitHub Actions**. Jalankan workflow **Deploy frontend to GitHub Pages** dari tab Actions; perubahan berikutnya di `Frontend/` pada branch `main` akan memicu deploy otomatis.
-5. Untuk membuat akun admin dan data awal, atur kredensial admin produksi di Render lalu jalankan `npm run seed` satu kali dari folder `Backend`. Jangan jalankan seed pada setiap deploy karena seed menghapus dan membuat ulang beberapa data.
-
----
-
 ## 🔑 Akun Demo Admin
 
 > _Ganti dengan kredensial seed yang kamu buat. Jangan commit kredensial produksi!_
