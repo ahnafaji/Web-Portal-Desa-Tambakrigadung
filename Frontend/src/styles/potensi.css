@@ -13,13 +13,9 @@
 .breadcrumb a { display: inline-flex; align-items: center; gap: 4px; }
 .breadcrumb a:hover { color: var(--c-brand); text-decoration: underline; }
 .potensi-head__top { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: flex-start; justify-content: space-between; }
-.potensi-head__top > div:first-child { flex: 1 1 420px; max-width: 700px; }
-.potensi-head__title { margin: var(--sp-1) 0; color: var(--c-text); }
-.potensi-head__desc { color: var(--c-muted); }
-.bidang-card { display: flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-3); background: #fff; border-radius: var(--radius-md); box-shadow: var(--shadow-card); }
-.bidang-card__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--secondary-200); color: var(--secondary-500); }
-.bidang-card__num { margin: 0; color: var(--c-brand-dark); }
-.bidang-card__label { font-size: var(--fs-xs); line-height: var(--lh-xs); color: var(--c-muted); }
+.potensi-head__top > div:first-child { flex: 1 1 100%; width: 100%; border-left: 4px solid var(--c-brand-dark); padding-left: var(--sp-2); }
+.potensi-head__title { margin: 0 0 4px; color: var(--c-text); }
+.potensi-head__desc { color: var(--c-muted); max-width: none; }
 
 /* filter chips */
 .chips { display: flex; flex-wrap: wrap; gap: var(--sp-1); margin: var(--sp-3) 0 var(--sp-4); }

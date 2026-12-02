@@ -11,14 +11,13 @@ export default function ApbdLogoIllustration() {
       <circle cx="390" cy="82" r="31" fill="#d2e5d5" />
       <circle cx="82" cy="292" r="18" fill="#d2e5d5" />
       <rect x="92" y="52" width="296" height="256" rx="24" fill="#ffffff" />
-      <rect x="120" y="80" width="54" height="54" rx="16" fill="#2f704b" />
-      <path
-        d="M130 112h34M134 109V99l13-10 13 10v10M139 108V98m8 10V98m8 10V98"
-        fill="none"
-        stroke="#ffffff"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+      <image
+        href={`${import.meta.env.BASE_URL}images/logo-kecamatan.png`}
+        x="120"
+        y="80"
+        width="54"
+        height="54"
+        preserveAspectRatio="xMidYMid meet"
       />
       <text x="188" y="101" fill="#285d3e" fontFamily="Arial, sans-serif" fontSize="12" fontWeight="700">
         PEMERINTAH DESA

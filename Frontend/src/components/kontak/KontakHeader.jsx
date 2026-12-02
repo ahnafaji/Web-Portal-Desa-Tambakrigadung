@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Home, ChevronRight, Phone, Clock, ShieldCheck } from "lucide-react";
+import { Home, ChevronRight, Clock, ShieldCheck } from "lucide-react";
 
 export default function KontakHeader({ header }) {
   return (
@@ -12,9 +12,6 @@ export default function KontakHeader({ header }) {
 
       <div className="kontak-head__top">
         <div className="kontak-head__intro">
-          <p className="pill pill--green">
-            <Phone size={12} aria-hidden="true" /> {header.badge}
-          </p>
           <h1 className="text-heading-lg kontak-head__title">{header.judul}</h1>
           <p className="kontak-head__desc">{header.deskripsi}</p>
         </div>

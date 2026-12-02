@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Home, ChevronRight, Sparkles, ShieldCheck } from "lucide-react";
+import { Home, ChevronRight, ShieldCheck } from "lucide-react";
 
 export default function UmkmHeader({ header }) {
   return (
@@ -12,9 +12,6 @@ export default function UmkmHeader({ header }) {
 
       <div className="umkm-head__top">
         <div className="umkm-head__intro">
-          <p className="pill pill--green">
-            <Sparkles size={13} aria-hidden="true" /> {header.badge}
-          </p>
           <h1 className="text-heading-lg umkm-head__title">
             <span>{header.judulUtama}</span>
             <em className="umkm-head__accent">{header.judulAksen}</em>
