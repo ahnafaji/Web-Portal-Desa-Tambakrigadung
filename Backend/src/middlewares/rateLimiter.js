@@ -1,9 +1,12 @@
 import rateLimit from "express-rate-limit";
+import { env } from "../config/env.js";
 
-// Global limiter: 100 requests per 15 minutes per IP
+// The portal makes several API reads per page; keep local development from consuming
+// the production request budget while preserving a global production limit.
 export const globalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 100,
+  max: 300,
+  skip: () => env.NODE_ENV !== "production",
   standardHeaders: true,
   legacyHeaders: false,
   message: {
