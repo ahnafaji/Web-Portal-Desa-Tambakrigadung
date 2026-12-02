@@ -93,8 +93,26 @@ export default function DashboardAdminPage() {
   }, []);
 
   const apbdSummary = useMemo(() => {
-    const totalPagu = Number(apbd?.totalPendapatan ?? apbd?.summary?.totalPendapatan ?? 969000000);
-    const totalBelanja = Number(apbd?.totalBelanja ?? apbd?.summary?.totalBelanja ?? 842000000);
+    if (Array.isArray(apbd)) {
+      const totalPagu = apbd
+        .filter((i) => i.jenis === 'Pendapatan')
+        .reduce((sum, i) => sum + Number(i.anggaran || 0), 0);
+      const totalBelanja = apbd
+        .filter((i) => i.jenis === 'Belanja')
+        .reduce((sum, i) => sum + Number(i.anggaran || 0), 0);
+      const silpa = totalPagu - totalBelanja;
+      const pct = totalPagu > 0 ? Math.min(100, (totalBelanja / totalPagu) * 100).toFixed(1) : '0.0';
+      return {
+        tahun: apbd[0]?.tahun || 2026,
+        totalPagu,
+        totalBelanja,
+        silpa,
+        pct,
+      };
+    }
+
+    const totalPagu = Number(apbd?.pendapatan ?? apbd?.totalPendapatan ?? apbd?.summary?.totalPendapatan ?? 969000000);
+    const totalBelanja = Number(apbd?.pengeluaran ?? apbd?.totalBelanja ?? apbd?.summary?.totalBelanja ?? 842000000);
     const silpa = Number(apbd?.silpa ?? totalPagu - totalBelanja);
     const pct = totalPagu > 0 ? Math.min(100, ((totalBelanja / totalPagu) * 100)).toFixed(1) : '0.0';
     return {
@@ -118,10 +136,17 @@ export default function DashboardAdminPage() {
   }, [umkmList]);
 
   const pendudukStats = useMemo(() => {
-    const lk = Number(statistik?.lakiLaki ?? statistik?.pendudukLaki ?? 1080);
-    const pr = Number(statistik?.perempuan ?? statistik?.pendudukPerempuan ?? 959);
-    const total = Number(statistik?.totalPenduduk ?? statistik?.penduduk ?? lk + pr);
-    const kk = Number(statistik?.totalKK ?? statistik?.kepalaKeluarga ?? 733);
+    const map = Array.isArray(statistik)
+      ? Object.fromEntries(
+          statistik
+            .filter((s) => s?.key && s.value !== undefined && s.value !== null && !Number.isNaN(Number(s.value)))
+            .map((s) => [s.key, Number(s.value)])
+        )
+      : {};
+    const lk = Number(map.laki ?? statistik?.lakiLaki ?? statistik?.pendudukLaki ?? 1080);
+    const pr = Number(map.perempuan ?? statistik?.perempuan ?? statistik?.pendudukPerempuan ?? 959);
+    const total = Number(map.jiwa ?? statistik?.totalPenduduk ?? statistik?.penduduk ?? lk + pr);
+    const kk = Number(map.kk ?? statistik?.totalKK ?? statistik?.kepalaKeluarga ?? 733);
     const pctLk = total > 0 ? Math.round((lk / total) * 100) : 53;
     const pctPr = total > 0 ? 100 - pctLk : 47;
     return { total, kk, lk, pr, pctLk, pctPr };

@@ -18,7 +18,13 @@ import {
 import { api } from "../services/api.js";
 import useFetch from "../hooks/useFetch.js";
 import AsyncBlock from "../components/common/AsyncBlock.jsx";
-import { mergeKontakConfig } from "../data/kontakConfig.js";
+import {
+  DEFAULT_KONTAK_CONFIG,
+  mergeKontakConfig,
+  normalizeSafeUrl,
+  normalizeTelHref,
+  normalizeWaNumber,
+} from "../data/kontakConfig.js";
 
 const TOP_ICONS = {
   telepon: Phone,
@@ -35,9 +41,22 @@ export default function KontakPage() {
         <AsyncBlock state={state} minHeight={640}>
           {(d) => {
             const k = mergeKontakConfig(d?.kontakConfig || d);
-            const waClean = String(k.sapa.teleponCard.waNumber || "").replace(/\D/g, "");
-            const waDaruratClean = String(k.darurat.waSiaga || "").replace(/\D/g, "");
-            const telDaruratClean = String(k.darurat.teleponSiaga || "").replace(/[^+\d]/g, "");
+            const waClean = normalizeWaNumber(k.sapa.teleponCard.waNumber || k.sapa.teleponCard.nomorUtama);
+            const telUtamaHref = normalizeTelHref(k.sapa.teleponCard.nomorUtama);
+            const emailUtama = String(k.sapa.emailCard.emailUtama || "").trim();
+            const mapsHref = normalizeSafeUrl(k.balai.mapsHref);
+            const mapEmbedUrl = normalizeSafeUrl(k.balai.mapEmbedUrl) || DEFAULT_KONTAK_CONFIG.balai.mapEmbedUrl;
+            const telPiketHref = normalizeTelHref(
+              k.balai.teleponPiket || k.sapa.teleponCard.nomorAlternatif || k.sapa.teleponCard.nomorUtama
+            );
+            const waDaruratClean = normalizeWaNumber(k.darurat.waSiaga || k.darurat.teleponSiaga);
+            const telDaruratHref = normalizeTelHref(k.darurat.teleponSiaga);
+            const socialLinks = [
+              { code: "IG", label: "Instagram", url: k.sapa.sosmedCard.instagram, Icon: Instagram },
+              { code: "FB", label: "Facebook", url: k.sapa.sosmedCard.facebook, Icon: Facebook },
+              { code: "YT", label: "YouTube", url: k.sapa.sosmedCard.youtube, Icon: Youtube },
+              { code: "TT", label: "TikTok", url: k.sapa.sosmedCard.tiktok, Icon: Share2 },
+            ];
 
             return (
               <div className="kontak-v2">
@@ -123,21 +142,41 @@ export default function KontakPage() {
                         <span className="sapa-card__badge">{k.sapa.teleponCard.badge}</span>
                       </div>
                       <span className="sapa-card__eyebrow">{k.sapa.teleponCard.eyebrow}</span>
-                      <h3 className="sapa-card__big">{k.sapa.teleponCard.nomorUtama}</h3>
+                      <h3 className="sapa-card__big">
+                        {telUtamaHref ? (
+                          <a href={telUtamaHref} style={{ color: "inherit", textDecoration: "none" }}>
+                            {k.sapa.teleponCard.nomorUtama}
+                          </a>
+                        ) : (
+                          k.sapa.teleponCard.nomorUtama
+                        )}
+                      </h3>
                       <p className="sapa-card__desc">{k.sapa.teleponCard.deskripsi}</p>
                       <div className="sapa-card__subbox">
                         <span>{k.sapa.teleponCard.labelAlternatif}</span>
                         <strong>{k.sapa.teleponCard.nomorAlternatif}</strong>
                       </div>
-                      <a
-                        href={`https://wa.me/${waClean}?text=${encodeURIComponent("Halo Pemerintah Desa Tambakrigadung, saya ingin menghubungi layanan warga.")}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="sapa-card__btn"
-                      >
-                        <span>{k.sapa.teleponCard.ctaLabel}</span>
-                        <ArrowRight size={15} aria-hidden="true" />
-                      </a>
+                      {waClean ? (
+                        <a
+                          href={`https://wa.me/${waClean}?text=${encodeURIComponent("Halo Pemerintah Desa Tambakrigadung, saya ingin menghubungi layanan warga.")}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="sapa-card__btn"
+                        >
+                          <span>{k.sapa.teleponCard.ctaLabel}</span>
+                          <ArrowRight size={15} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled
+                          className="sapa-card__btn"
+                          style={{ opacity: 0.5, cursor: "not-allowed" }}
+                        >
+                          <span>{k.sapa.teleponCard.ctaLabel}</span>
+                          <ArrowRight size={15} aria-hidden="true" />
+                        </button>
+                      )}
                     </article>
 
                     {/* Card Email */}
@@ -150,20 +189,32 @@ export default function KontakPage() {
                       </div>
                       <span className="sapa-card__eyebrow">{k.sapa.emailCard.eyebrow}</span>
                       <h3 className="sapa-card__big sapa-card__big--email">
-                        {k.sapa.emailCard.emailUtama}
+                        {emailUtama}
                       </h3>
                       <p className="sapa-card__desc">{k.sapa.emailCard.deskripsi}</p>
                       <div className="sapa-card__subbox">
                         <span>{k.sapa.emailCard.labelAlternatif}</span>
                         <strong>{k.sapa.emailCard.emailAlternatif}</strong>
                       </div>
-                      <a
-                        href={`mailto:${k.sapa.emailCard.emailUtama}?subject=${encodeURIComponent("Permohonan Informasi / Korespondensi Desa Tambakrigadung")}`}
-                        className="sapa-card__btn"
-                      >
-                        <span>{k.sapa.emailCard.ctaLabel}</span>
-                        <ArrowRight size={15} aria-hidden="true" />
-                      </a>
+                      {emailUtama ? (
+                        <a
+                          href={`mailto:${emailUtama}?subject=${encodeURIComponent("Permohonan Informasi / Korespondensi Desa Tambakrigadung")}`}
+                          className="sapa-card__btn"
+                        >
+                          <span>{k.sapa.emailCard.ctaLabel}</span>
+                          <ArrowRight size={15} aria-hidden="true" />
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled
+                          className="sapa-card__btn"
+                          style={{ opacity: 0.5, cursor: "not-allowed" }}
+                        >
+                          <span>{k.sapa.emailCard.ctaLabel}</span>
+                          <ArrowRight size={15} aria-hidden="true" />
+                        </button>
+                      )}
                     </article>
 
                     {/* Card Sosial Media */}
@@ -179,22 +230,38 @@ export default function KontakPage() {
                       <p className="sapa-card__desc">{k.sapa.sosmedCard.deskripsi}</p>
 
                       <div className="sapa-social-grid">
-                        <a href={k.sapa.sosmedCard.instagram} target="_blank" rel="noopener noreferrer" className="sapa-social-tile">
-                          <Instagram size={16} aria-hidden="true" />
-                          <span>IG</span>
-                        </a>
-                        <a href={k.sapa.sosmedCard.facebook} target="_blank" rel="noopener noreferrer" className="sapa-social-tile">
-                          <Facebook size={16} aria-hidden="true" />
-                          <span>FB</span>
-                        </a>
-                        <a href={k.sapa.sosmedCard.youtube} target="_blank" rel="noopener noreferrer" className="sapa-social-tile">
-                          <Youtube size={16} aria-hidden="true" />
-                          <span>YT</span>
-                        </a>
-                        <a href={k.sapa.sosmedCard.tiktok} target="_blank" rel="noopener noreferrer" className="sapa-social-tile">
-                          <Share2 size={16} aria-hidden="true" />
-                          <span>TT</span>
-                        </a>
+                        {socialLinks.map(({ code, label, url, Icon }) => {
+                          const safeHref = normalizeSafeUrl(url);
+                          if (!safeHref) {
+                            return (
+                              <button
+                                key={code}
+                                type="button"
+                                disabled
+                                aria-disabled="true"
+                                title={`${label} belum diatur`}
+                                className="sapa-social-tile"
+                                style={{ opacity: 0.45, cursor: "not-allowed" }}
+                              >
+                                <Icon size={16} aria-hidden="true" />
+                                <span>{code}</span>
+                              </button>
+                            );
+                          }
+                          return (
+                            <a
+                              key={code}
+                              href={safeHref}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              aria-label={`${label} Resmi`}
+                              className="sapa-social-tile"
+                            >
+                              <Icon size={16} aria-hidden="true" />
+                              <span>{code}</span>
+                            </a>
+                          );
+                        })}
                       </div>
 
                       <p className="sapa-card__handle">
@@ -220,20 +287,42 @@ export default function KontakPage() {
                         <span>{k.balai.alamat}</span>
                       </p>
                       <div className="balai-info-card__actions">
-                        <a
-                          href={k.balai.mapsHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-pill btn-pill--primary btn-pill--xs"
-                        >
-                          <MapPin size={14} aria-hidden="true" /> Petunjuk Arah Google Maps
-                        </a>
-                        <a
-                          href={`tel:+${String(k.balai.teleponPiket || "").replace(/\D/g, "")}`}
-                          className="btn-pill btn-pill--soft btn-pill--xs"
-                        >
-                          <Phone size={14} aria-hidden="true" /> Kontak Petugas Piket
-                        </a>
+                        {mapsHref ? (
+                          <a
+                            href={mapsHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="btn-pill btn-pill--primary btn-pill--xs"
+                          >
+                            <MapPin size={14} aria-hidden="true" /> Petunjuk Arah Google Maps
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            className="btn-pill btn-pill--primary btn-pill--xs"
+                            style={{ opacity: 0.5, cursor: "not-allowed" }}
+                          >
+                            <MapPin size={14} aria-hidden="true" /> Petunjuk Arah Google Maps
+                          </button>
+                        )}
+                        {telPiketHref ? (
+                          <a
+                            href={telPiketHref}
+                            className="btn-pill btn-pill--soft btn-pill--xs"
+                          >
+                            <Phone size={14} aria-hidden="true" /> Kontak Petugas Piket
+                          </a>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled
+                            className="btn-pill btn-pill--soft btn-pill--xs"
+                            style={{ opacity: 0.5, cursor: "not-allowed" }}
+                          >
+                            <Phone size={14} aria-hidden="true" /> Kontak Petugas Piket
+                          </button>
+                        )}
                       </div>
                     </article>
 
@@ -262,7 +351,7 @@ export default function KontakPage() {
                   <div className="kontak-map-card">
                     <iframe
                       title="Peta Lokasi Balai Desa Tambakrigadung"
-                      src={k.balai.mapEmbedUrl}
+                      src={mapEmbedUrl}
                       loading="lazy"
                       referrerPolicy="no-referrer-when-downgrade"
                     />
@@ -281,20 +370,42 @@ export default function KontakPage() {
                   </h2>
                   <p className="kontak-darurat__desc">{k.darurat.deskripsi}</p>
                   <div className="kontak-darurat__actions">
-                    <a
-                      href={`tel:${telDaruratClean}`}
-                      className="btn-pill btn-pill--primary kontak-darurat__btn-call"
-                    >
-                      <Phone size={15} aria-hidden="true" /> HUBUNGI SIAGA: {k.darurat.teleponSiaga}
-                    </a>
-                    <a
-                      href={`https://wa.me/${waDaruratClean}?text=${encodeURIComponent("DARURAT: Saya membutuhkan bantuan segera di wilayah Desa Tambakrigadung.")}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-pill kontak-darurat__btn-wa"
-                    >
-                      <MessageSquare size={15} aria-hidden="true" /> CHAT WHATSAPP DARURAT
-                    </a>
+                    {telDaruratHref ? (
+                      <a
+                        href={telDaruratHref}
+                        className="btn-pill btn-pill--primary kontak-darurat__btn-call"
+                      >
+                        <Phone size={15} aria-hidden="true" /> HUBUNGI SIAGA: {k.darurat.teleponSiaga}
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        className="btn-pill btn-pill--primary kontak-darurat__btn-call"
+                        style={{ opacity: 0.5, cursor: "not-allowed" }}
+                      >
+                        <Phone size={15} aria-hidden="true" /> HUBUNGI SIAGA: {k.darurat.teleponSiaga || "-"}
+                      </button>
+                    )}
+                    {waDaruratClean ? (
+                      <a
+                        href={`https://wa.me/${waDaruratClean}?text=${encodeURIComponent("DARURAT: Saya membutuhkan bantuan segera di wilayah Desa Tambakrigadung.")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-pill kontak-darurat__btn-wa"
+                      >
+                        <MessageSquare size={15} aria-hidden="true" /> CHAT WHATSAPP DARURAT
+                      </a>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled
+                        className="btn-pill kontak-darurat__btn-wa"
+                        style={{ opacity: 0.5, cursor: "not-allowed" }}
+                      >
+                        <MessageSquare size={15} aria-hidden="true" /> CHAT WHATSAPP DARURAT
+                      </button>
+                    )}
                   </div>
                 </section>
               </div>

@@ -300,6 +300,7 @@ model ProfilDesa {
   misi         String[]
   runningText  String
   potensiAngka Json?
+  kontakConfig Json?
   updatedAt    DateTime @updatedAt
 
   @@map("profil_desa")

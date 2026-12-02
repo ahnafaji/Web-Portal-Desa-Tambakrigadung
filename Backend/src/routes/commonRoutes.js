@@ -30,6 +30,7 @@ router.put("/potensi/:id", ...adminGuard, uploadImagesOnly.single("image"), comm
 router.delete("/potensi/:id", ...adminGuard, commonController.deletePotensi);
 
 router.get("/kontak", commonController.getKontak);
+router.put("/kontak", ...adminGuard, commonController.updateKontak);
 router.get("/kontak/halaman", commonController.getKontakPage);
 
 export default router;  

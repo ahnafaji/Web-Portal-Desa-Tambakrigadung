@@ -550,12 +550,31 @@ export const updatePotensiAngka = async (payload = {}) => {
 };
 
 export const getKontak = async () => {
+  const profil = await prisma.profilDesa.findFirst();
+  const cfg = profil?.kontakConfig;
+  const ringkasan = Array.isArray(cfg?.ringkasan) ? cfg.ringkasan : [];
+  const ringkasanTelepon = ringkasan.find((r) => r.key === "telepon")?.nilai;
+  const ringkasanEmail = ringkasan.find((r) => r.key === "email")?.nilai;
+  const ringkasanKantor = ringkasan.find((r) => r.key === "kantor")?.nilai;
+  const alamatBalai =
+    cfg?.balai?.alamat ||
+    [cfg?.balai?.alamatJalan, cfg?.balai?.wilayah].filter(Boolean).join(", ") ||
+    ringkasanKantor;
+
   return {
     nama: "Pemerintah Desa Tambakrigadung",
-    alamat: "VC9G+67Q, Jl. Raya Tambak Boyo, Tikung, Tambakboyo, Kec. Tikung, Kabupaten Lamongan, Jawa Timur 62281",
+    alamat:
+      alamatBalai ||
+      "VC9G+67Q, Jl. Raya Tambak Boyo, Tikung, Tambakboyo, Kec. Tikung, Kabupaten Lamongan, Jawa Timur 62281",
     kodeWilayah: "35.24.23.2011",
-    telepon: "+123 3888 994 838",
-    email: "tambakrigadung@gmail.com",
+    telepon:
+      cfg?.sapa?.teleponCard?.nomorUtama ||
+      ringkasanTelepon ||
+      "+123 3888 994 838",
+    email:
+      cfg?.sapa?.emailCard?.emailUtama ||
+      ringkasanEmail ||
+      "tambakrigadung@gmail.com",
     nomorPengurus: [
       { label: "Pak Moch. Takim (Kepala Desa)", href: "#" },
       { label: "Pak (Sekretaris)", href: "#" },
@@ -570,10 +589,44 @@ export const getKontak = async () => {
   };
 };
 
+export const updateKontak = async (payload = {}) => {
+  const config =
+    payload?.kontakConfig && typeof payload.kontakConfig === "object" && !Array.isArray(payload.kontakConfig)
+      ? payload.kontakConfig
+      : payload;
+
+  if (!config || typeof config !== "object" || Array.isArray(config) || !Object.keys(config).length) {
+    throw new AppError("Data konfigurasi kontak tidak valid.", 400);
+  }
+
+  const existing = await prisma.profilDesa.findFirst();
+  if (existing) {
+    await prisma.profilDesa.update({
+      where: { id: existing.id },
+      data: { kontakConfig: config },
+    });
+  } else {
+    await prisma.profilDesa.create({
+      data: {
+        sejarah: "Sejarah Desa Tambakrigadung",
+        visi: "Visi Desa Tambakrigadung",
+        misi: ["Meningkatkan pelayanan masyarakat"],
+        runningText: "Selamat Datang Di Website Resmi Pemerintah Desa Tambakrigadung",
+        kontakConfig: config,
+      },
+    });
+  }
+
+  return config;
+};
+
 export const getKontakPage = async () => {
-  const pamongItems = await prisma.pamongKontak.findMany({
-    orderBy: { urutan: "asc" },
-  });
+  const [pamongItems, profil] = await Promise.all([
+    prisma.pamongKontak.findMany({
+      orderBy: { urutan: "asc" },
+    }),
+    prisma.profilDesa.findFirst(),
+  ]);
 
   return {
     header: {
@@ -699,5 +752,6 @@ export const getKontakPage = async () => {
       pejabat: "Pak Moh. Takim",
       jabatan: "Kepala Desa Tambakrigadung",
     },
+    kontakConfig: profil?.kontakConfig || null,
   };
 };

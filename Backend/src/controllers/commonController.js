@@ -154,6 +154,15 @@ export const getKontak = async (req, res, next) => {
   }
 };
 
+export const updateKontak = async (req, res, next) => {
+  try {
+    const data = await commonService.updateKontak(req.body);
+    return sendResponse(res, 200, "Konfigurasi halaman kontak berhasil disimpan.", data);
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const getKontakPage = async (req, res, next) => {
   try {
     const data = await commonService.getKontakPage();
