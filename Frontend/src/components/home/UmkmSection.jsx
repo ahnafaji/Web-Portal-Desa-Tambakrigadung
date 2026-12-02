@@ -12,7 +12,7 @@ export default function UmkmSection() {
       <AsyncBlock state={state} minHeight={260}>
         {(items) => (
           <div className="cards">
-            {items.map((u) => <ContentCard key={u.id} image={u.image} title={u.nama} date={u.tanggal} to={`/umkm/${u.slug}`} />)}
+            {items.map((u) => <ContentCard key={u.id} image={u.image} title={u.nama} to={`/umkm/${u.slug}`} />)}
           </div>
         )}
       </AsyncBlock>

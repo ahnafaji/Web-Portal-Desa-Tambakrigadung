@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
   Home, ChevronRight, BookOpen, MapPin, Upload, X, ShieldCheck, Send,
@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { api } from "../services/api.js";
 import { umkmPage } from "../data/mock.js";
+import { normalizeWaNumber } from "../data/kontakConfig.js";
 import PanduanModal from "../components/umkm/PanduanModal.jsx";
 
 const KATEGORI_OPTIONS = [
@@ -32,6 +33,22 @@ export default function UmkmDaftarPage() {
   const [panduanOpen, setPanduanOpen] = useState(false);
   const [dragActive, setDragActive] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [waAdminNumber, setWaAdminNumber] = useState(umkmPage.cta.whatsappAdmin);
+
+  useEffect(() => {
+    let active = true;
+    api
+      .getUmkmPage()
+      .then((res) => {
+        if (active && res?.cta?.whatsappAdmin) {
+          setWaAdminNumber(res.cta.whatsappAdmin);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   const [submitted, setSubmitted] = useState(false);
   const [errorDetails, setErrorDetails] = useState([]);
   const [shortError, setShortError] = useState("");
@@ -192,9 +209,12 @@ export default function UmkmDaftarPage() {
     }
   };
 
-  const waAdminUrl = `https://wa.me/${umkmPage.cta.whatsappAdmin}?text=${encodeURIComponent(
-    "Halo Admin Desa Tambakrigadung, saya membutuhkan bantuan terkait pendaftaran UMKM di website desa."
-  )}`;
+  const waAdminClean = normalizeWaNumber(waAdminNumber || umkmPage.cta.whatsappAdmin);
+  const waAdminUrl = waAdminClean
+    ? `https://wa.me/${waAdminClean}?text=${encodeURIComponent(
+        "Halo Admin UMKM Desa Tambakrigadung, saya mengalami kendala saat mendaftarkan usaha di portal desa."
+      )}`
+    : "";
 
   return (
     <div className="page umkm-daftar-page">
@@ -658,14 +678,25 @@ export default function UmkmDaftarPage() {
             </div>
           </div>
 
-          <a
-            href={waAdminUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-panduan"
-          >
-            <MessageCircle size={15} aria-hidden="true" /> Tanya Admin
-          </a>
+          {waAdminUrl ? (
+            <a
+              href={waAdminUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-panduan"
+            >
+              <MessageCircle size={15} aria-hidden="true" /> Tanya Admin
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              className="btn-panduan"
+              style={{ opacity: 0.5, cursor: "not-allowed" }}
+            >
+              <MessageCircle size={15} aria-hidden="true" /> Tanya Admin
+            </button>
+          )}
         </aside>
       </div>
 

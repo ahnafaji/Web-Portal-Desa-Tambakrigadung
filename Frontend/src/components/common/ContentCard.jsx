@@ -9,7 +9,7 @@ export default function ContentCard({ image, title, date, to }) {
       <div className="card__body">
         <h3 className="card__title">{title}</h3>
         <div className="card__meta">
-          <span className="card__date"><CalendarDays size={14} /> {formatTanggal(date)}</span>
+          {date ? <span className="card__date"><CalendarDays size={14} /> {formatTanggal(date)}</span> : <span />}
           <Link to={to} className="btn btn--sm">Lihat Detail</Link>
         </div>
       </div>

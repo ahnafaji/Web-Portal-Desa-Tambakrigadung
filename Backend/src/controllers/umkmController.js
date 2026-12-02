@@ -24,6 +24,15 @@ export const getUmkmPage = async (req, res, next) => {
   }
 };
 
+export const updateAdminKontak = async (req, res, next) => {
+  try {
+    const data = await umkmService.updateAdminKontak(req.body?.whatsappAdmin);
+    return sendResponse(res, 200, "Nomor WhatsApp Admin UMKM berhasil disimpan.", data);
+  } catch (err) {
+    next(err);
+  }
+};
+
 export const getUmkmDetail = async (req, res, next) => {
   try {
     const data = await umkmService.getUmkmDetail(req.params.slug || req.params.id);

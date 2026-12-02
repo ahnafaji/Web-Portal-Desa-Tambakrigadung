@@ -10,6 +10,12 @@ const router = Router();
 
 router.get("/", umkmController.getUmkmList);
 router.get("/halaman", umkmController.getUmkmPage);
+router.put(
+  "/admin-kontak",
+  authenticate,
+  authorize("SUPER_ADMIN", "OPERATOR_DESA"),
+  umkmController.updateAdminKontak
+);
 router.get("/:slug", umkmController.getUmkmDetail);
 
 // Public Registration

@@ -600,10 +600,16 @@ export const updateKontak = async (payload = {}) => {
   }
 
   const existing = await prisma.profilDesa.findFirst();
+  const preservedUmkmWa = existing?.kontakConfig?.umkmWhatsappAdmin;
+  const nextConfig =
+    preservedUmkmWa && config.umkmWhatsappAdmin === undefined
+      ? { ...config, umkmWhatsappAdmin: preservedUmkmWa }
+      : config;
+
   if (existing) {
     await prisma.profilDesa.update({
       where: { id: existing.id },
-      data: { kontakConfig: config },
+      data: { kontakConfig: nextConfig },
     });
   } else {
     await prisma.profilDesa.create({
@@ -612,7 +618,7 @@ export const updateKontak = async (payload = {}) => {
         visi: "Visi Desa Tambakrigadung",
         misi: ["Meningkatkan pelayanan masyarakat"],
         runningText: "Selamat Datang Di Website Resmi Pemerintah Desa Tambakrigadung",
-        kontakConfig: config,
+        kontakConfig: nextConfig,
       },
     });
   }

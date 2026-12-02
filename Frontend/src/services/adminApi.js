@@ -54,6 +54,9 @@ export const adminApi = {
   deletePengaduan: (id) => request(`/pengaduan/${id}`, { method: 'DELETE' }),
 
   // UMKM
+  getUmkmPage: () => request('/umkm/halaman'),
+  updateUmkmAdminKontak: (whatsappAdmin) =>
+    request('/umkm/admin-kontak', { method: 'PUT', body: { whatsappAdmin } }),
   getUmkm: (params = '') => {
     const query = params ? `admin=true&${params}` : 'admin=true';
     return request(`/umkm?${query}`);

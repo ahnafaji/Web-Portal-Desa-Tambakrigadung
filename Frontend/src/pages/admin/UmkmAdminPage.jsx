@@ -20,6 +20,7 @@ import {
 import { adminApi } from "../../services/adminApi";
 import { useAdminToast } from "../../context/AdminToastContext";
 import AdminConfirmModal from "../../components/admin/AdminConfirmModal";
+import { normalizeWaNumber } from "../../data/kontakConfig";
 import "../../styles/admin.css";
 
 const STATUS_BADGE = {
@@ -46,11 +47,8 @@ const resolveImageSrc = (src) => {
 };
 
 const buildWaHref = (phone = "") => {
-  const digits = String(phone).replace(/\D/g, "");
-  if (!digits) return "#";
-  if (digits.startsWith("62")) return `https://wa.me/${digits}`;
-  if (digits.startsWith("0")) return `https://wa.me/62${digits.slice(1)}`;
-  return `https://wa.me/62${digits}`;
+  const wa = normalizeWaNumber(phone);
+  return wa ? `https://wa.me/${wa}` : "#";
 };
 
 export default function UmkmAdminPage() {
@@ -60,6 +58,8 @@ export default function UmkmAdminPage() {
   const [loading, setLoading] = useState(true);
   const [pageError, setPageError] = useState("");
   const [updatingId, setUpdatingId] = useState(null);
+  const [waAdmin, setWaAdmin] = useState("");
+  const [savingWaAdmin, setSavingWaAdmin] = useState(false);
 
   const [filterStatus, setFilterStatus] = useState("semua");
   const [query, setQuery] = useState("");
@@ -87,6 +87,14 @@ export default function UmkmAdminPage() {
       .finally(() => {
         if (active) setLoading(false);
       });
+
+    adminApi
+      .getUmkmPage()
+      .then((res) => {
+        if (!active) return;
+        if (res?.cta?.whatsappAdmin) setWaAdmin(res.cta.whatsappAdmin);
+      })
+      .catch(() => {});
 
     return () => {
       active = false;
@@ -170,6 +178,20 @@ export default function UmkmAdminPage() {
     }
   };
 
+  const handleSaveWaAdmin = async (e) => {
+    e.preventDefault();
+    setSavingWaAdmin(true);
+    try {
+      const saved = await adminApi.updateUmkmAdminKontak(waAdmin);
+      if (saved?.whatsappAdmin) setWaAdmin(saved.whatsappAdmin);
+      toast.success("Nomor WhatsApp Admin UMKM berhasil diperbarui.", "Kontak Disimpan");
+    } catch (err) {
+      toast.error(err.message || "Gagal menyimpan nomor WhatsApp Admin UMKM.", "Gagal Menyimpan");
+    } finally {
+      setSavingWaAdmin(false);
+    }
+  };
+
   return (
     <div className="adm-mod-page">
       <div className="adm-mod-head">
@@ -243,6 +265,43 @@ export default function UmkmAdminPage() {
           </span>
         </div>
       </div>
+
+      <form
+        onSubmit={handleSaveWaAdmin}
+        className="admin-card"
+        style={{
+          padding: "14px 18px",
+          marginBottom: 16,
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "flex-end",
+          gap: 12,
+          justifyContent: "space-between",
+        }}
+      >
+        <label className="admin-field" style={{ flex: "1 1 280px", marginBottom: 0 }}>
+          <span>Nomor WhatsApp Admin UMKM (Tombol &quot;Tanya Admin&quot;)</span>
+          <input
+            type="text"
+            required
+            placeholder="Contoh: 0813-3283-7585 atau 6281332837585"
+            value={waAdmin}
+            onChange={(e) => setWaAdmin(e.target.value)}
+          />
+          <small>
+            {buildWaHref(waAdmin) !== "#"
+              ? `Direct link: ${buildWaHref(waAdmin)}`
+              : "Nomor tujuan saat warga klik tombol Tanya Admin di halaman pendaftaran UMKM."}
+          </small>
+        </label>
+        <button
+          type="submit"
+          disabled={savingWaAdmin}
+          className="btn-pill btn-pill--primary btn-pill--xs"
+        >
+          <Phone size={14} aria-hidden="true" /> {savingWaAdmin ? "Menyimpan..." : "Simpan Nomor Admin"}
+        </button>
+      </form>
 
       <div className="adm-toolbar">
         <div className="adm-filter-pills" role="tablist" aria-label="Filter status UMKM">

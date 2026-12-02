@@ -231,11 +231,14 @@ export const getAdminUmkmList = async (query = {}) => {
 };
 
 export const getUmkmPage = async () => {
-  const rawItems = await prisma.umkm.findMany({
-    where: { status: "APPROVED" },
-    include: { menus: { orderBy: { urutan: "asc" } } },
-    orderBy: { tanggal: "desc" },
-  });
+  const [rawItems, profil] = await Promise.all([
+    prisma.umkm.findMany({
+      where: { status: "APPROVED" },
+      include: { menus: { orderBy: { urutan: "asc" } } },
+      orderBy: { tanggal: "desc" },
+    }),
+    prisma.profilDesa.findFirst(),
+  ]);
 
   const items = rawItems.map(formatUmkmItem);
   const featured = items[0] || null;
@@ -328,7 +331,7 @@ export const getUmkmPage = async () => {
         { ikon: "award", label: "Tervalidasi Balai Desa" },
         { ikon: "camera", label: "Foto Produk di Balai Desa" },
       ],
-      whatsappAdmin: "6281332837585",
+      whatsappAdmin: profil?.kontakConfig?.umkmWhatsappAdmin || "6281332837585",
     },
     panduan: {
       judul: "Panduan Pendaftaran UMKM",
@@ -347,6 +350,40 @@ export const getUmkmPage = async () => {
       ],
     },
   };
+};
+
+export const updateAdminKontak = async (rawPhone) => {
+  let digits = String(rawPhone || "").replace(/\D/g, "");
+  if (digits.startsWith("0")) digits = `62${digits.slice(1)}`;
+  if (!digits || digits.length < 8) {
+    throw new AppError("Nomor WhatsApp Admin UMKM tidak valid (minimal 8 digit).", 400);
+  }
+
+  const existing = await prisma.profilDesa.findFirst();
+  const prevConfig =
+    existing?.kontakConfig && typeof existing.kontakConfig === "object" && !Array.isArray(existing.kontakConfig)
+      ? existing.kontakConfig
+      : {};
+  const nextConfig = { ...prevConfig, umkmWhatsappAdmin: digits };
+
+  if (existing) {
+    await prisma.profilDesa.update({
+      where: { id: existing.id },
+      data: { kontakConfig: nextConfig },
+    });
+  } else {
+    await prisma.profilDesa.create({
+      data: {
+        sejarah: "Sejarah Desa Tambakrigadung",
+        visi: "Visi Desa Tambakrigadung",
+        misi: ["Meningkatkan pelayanan masyarakat"],
+        runningText: "Selamat Datang Di Website Resmi Pemerintah Desa Tambakrigadung",
+        kontakConfig: nextConfig,
+      },
+    });
+  }
+
+  return { whatsappAdmin: digits };
 };
 
 export const getUmkmDetail = async (identifier) => {
