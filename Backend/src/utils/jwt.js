@@ -24,12 +24,12 @@ export const verifyRefreshToken = (token) => {
 export const setAuthCookies = (res, accessToken, refreshToken) => {
   const isProduction = env.NODE_ENV === "production";
 
-  // 15 minutes cookie for access token
+  // 10 minutes cookie for access token
   res.cookie("accessToken", accessToken, {
     httpOnly: true,
     secure: isProduction,
     sameSite: isProduction ? "none" : "lax",
-    maxAge: 15 * 60 * 1000,
+    maxAge: 10 * 60 * 1000,
   });
 
   // 7 days cookie for refresh token

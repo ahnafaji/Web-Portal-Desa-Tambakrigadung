@@ -384,7 +384,7 @@ export default function KontakAdminPage() {
               value={form.teleponSiaga}
               onChange={(e) => updateField('teleponSiaga', e.target.value)}
             />
-            <small>Tampil pada tombol &quot;HUBUNGI SIAGA&quot; dan tautan tel: darurat.</small>
+            <small>Tampil pada tombol &quot;HUBUNGI SIAGA&quot; dan otomatis mengarah ke WhatsApp (628...).</small>
           </label>
           <label className="admin-field">
             <span>Nomor WhatsApp Siaga Darurat</span>

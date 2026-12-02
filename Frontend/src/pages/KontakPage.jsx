@@ -51,8 +51,14 @@ export default function KontakPage() {
             const telPiketHref = normalizeTelHref(
               k.balai.teleponPiket || k.sapa.teleponCard.nomorAlternatif || k.sapa.teleponCard.nomorUtama
             );
+            const waTeleponSiagaClean = normalizeWaNumber(k.darurat.teleponSiaga || k.darurat.waSiaga);
             const waDaruratClean = normalizeWaNumber(k.darurat.waSiaga || k.darurat.teleponSiaga);
-            const telDaruratHref = normalizeTelHref(k.darurat.teleponSiaga);
+            const siagaWaText = encodeURIComponent(
+              "Halo Tim Siaga Desa Tambakrigadung, saya ingin menghubungi posko untuk menanyakan informasi atau menyampaikan laporan terkait kondisi di lingkungan desa."
+            );
+            const daruratWaText = encodeURIComponent(
+              "DARURAT: Saya membutuhkan bantuan segera di wilayah Desa Tambakrigadung."
+            );
             const socialLinks = [
               { code: "IG", label: "Instagram", url: k.sapa.sosmedCard.instagram, Icon: Instagram },
               { code: "FB", label: "Facebook", url: k.sapa.sosmedCard.facebook, Icon: Facebook },
@@ -388,9 +394,11 @@ export default function KontakPage() {
                   </h2>
                   <p className="kontak-darurat__desc">{k.darurat.deskripsi}</p>
                   <div className="kontak-darurat__actions">
-                    {telDaruratHref ? (
+                    {waTeleponSiagaClean ? (
                       <a
-                        href={telDaruratHref}
+                        href={`https://wa.me/${waTeleponSiagaClean}?text=${siagaWaText}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
                         className="btn-pill btn-pill--primary kontak-darurat__btn-call"
                       >
                         <Phone size={15} aria-hidden="true" /> HUBUNGI SIAGA: {k.darurat.teleponSiaga}
@@ -407,7 +415,7 @@ export default function KontakPage() {
                     )}
                     {waDaruratClean ? (
                       <a
-                        href={`https://wa.me/${waDaruratClean}?text=${encodeURIComponent("DARURAT: Saya membutuhkan bantuan segera di wilayah Desa Tambakrigadung.")}`}
+                        href={`https://wa.me/${waDaruratClean}?text=${daruratWaText}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-pill kontak-darurat__btn-wa"
