@@ -31,7 +31,7 @@ export const DEFAULT_KONTAK_CONFIG = {
     deskripsi:
       'Kecamatan Tikung, Kabupaten Lamongan. Kantor pelayanan desa siap melayani keperluan administrasi, mendengarkan saran, serta menjawab setiap pertanyaan warga.',
     fitur1: 'Layanan Terpadu Satu Pintu',
-    fitur2: 'Respon Cepat 1x24 Jam Kerja',
+    fitur2: 'Memberikan Respon yang terbaik!',
     ctaLabel: 'Lihat Lokasi & Kontak',
   },
   ringkasan: [
@@ -130,10 +130,10 @@ export function mergeKontakConfig(remote) {
     !Array.isArray(candidate) &&
     Boolean(
       candidate.hero ||
-        candidate.sapa ||
-        candidate.balai ||
-        candidate.ringkasan ||
-        candidate.darurat
+      candidate.sapa ||
+      candidate.balai ||
+      candidate.ringkasan ||
+      candidate.darurat
     );
   const src = isValidRemote ? candidate : null;
   let local = null;

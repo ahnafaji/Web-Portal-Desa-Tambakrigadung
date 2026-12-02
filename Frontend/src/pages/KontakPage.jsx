@@ -6,14 +6,9 @@ import {
   ShieldCheck,
   Clock,
   ArrowDown,
-  ArrowRight,
   MapPin,
   MessageSquare,
   Calendar,
-  Instagram,
-  Facebook,
-  Youtube,
-  Share2,
 } from "lucide-react";
 import { api } from "../services/api.js";
 import useFetch from "../hooks/useFetch.js";
@@ -41,11 +36,6 @@ export default function KontakPage() {
         <AsyncBlock state={state} minHeight={640}>
           {(d) => {
             const k = mergeKontakConfig(d?.kontakConfig || d);
-            const waClean = normalizeWaNumber(k.sapa.teleponCard.waNumber || k.sapa.teleponCard.nomorUtama);
-            const telUtamaHref = normalizeTelHref(k.sapa.teleponCard.nomorUtama);
-            const telAlternatifHref = normalizeTelHref(k.sapa.teleponCard.nomorAlternatif);
-            const emailUtama = String(k.sapa.emailCard.emailUtama || "").trim();
-            const emailAlternatif = String(k.sapa.emailCard.emailAlternatif || "").trim();
             const mapsHref = normalizeSafeUrl(k.balai.mapsHref);
             const mapEmbedUrl = normalizeSafeUrl(k.balai.mapEmbedUrl) || DEFAULT_KONTAK_CONFIG.balai.mapEmbedUrl;
             const telPiketHref = normalizeTelHref(
@@ -59,18 +49,11 @@ export default function KontakPage() {
             const daruratWaText = encodeURIComponent(
               "DARURAT: Saya membutuhkan bantuan segera di wilayah Desa Tambakrigadung."
             );
-            const socialLinks = [
-              { code: "IG", label: "Instagram", url: k.sapa.sosmedCard.instagram, Icon: Instagram },
-              { code: "FB", label: "Facebook", url: k.sapa.sosmedCard.facebook, Icon: Facebook },
-              { code: "YT", label: "YouTube", url: k.sapa.sosmedCard.youtube, Icon: Youtube },
-              { code: "TT", label: "TikTok", url: k.sapa.sosmedCard.tiktok, Icon: Share2 },
-            ];
 
             return (
               <div className="kontak-v2">
                 {/* 1. Hero Banner */}
                 <section className="kontak-hero" aria-labelledby="kontak-hero-title">
-                  <span className="kontak-hero__watermark" aria-hidden="true">KONTAK</span>
                   <div className="kontak-hero__top">
                     <span className="kontak-hero__pill">
                       <span className="kontak-hero__dot" aria-hidden="true" />
@@ -128,171 +111,6 @@ export default function KontakPage() {
                       </article>
                     );
                   })}
-                </section>
-
-                {/* 3. Section Sapa Pengurus Desa */}
-                <section id="saluran-kontak" className="kontak-sapa" aria-labelledby="sapa-heading">
-                  <div className="kontak-sapa__head">
-                    <span className="kontak-sapa__eyebrow">/ {k.sapa.eyebrow} /</span>
-                    <h2 id="sapa-heading" className="text-heading-lg kontak-sapa__title">
-                      {k.sapa.judul}
-                    </h2>
-                    <p className="kontak-sapa__desc">{k.sapa.deskripsi}</p>
-                  </div>
-
-                  <div className="kontak-sapa__grid">
-                    {/* Card Telepon & WA */}
-                    <article className="sapa-card">
-                      <div className="sapa-card__top">
-                        <span className="sapa-card__icon">
-                          <Phone size={18} aria-hidden="true" />
-                        </span>
-                        <span className="sapa-card__badge">{k.sapa.teleponCard.badge}</span>
-                      </div>
-                      <span className="sapa-card__eyebrow">{k.sapa.teleponCard.eyebrow}</span>
-                      <h3 className="sapa-card__big">
-                        {telUtamaHref ? (
-                          <a href={telUtamaHref} style={{ color: "inherit", textDecoration: "none" }}>
-                            {k.sapa.teleponCard.nomorUtama}
-                          </a>
-                        ) : (
-                          k.sapa.teleponCard.nomorUtama
-                        )}
-                      </h3>
-                      <p className="sapa-card__desc">{k.sapa.teleponCard.deskripsi}</p>
-                      <div className="sapa-card__subbox">
-                        <span>{k.sapa.teleponCard.labelAlternatif}</span>
-                        <strong>
-                          {telAlternatifHref ? (
-                            <a href={telAlternatifHref} style={{ color: "inherit", textDecoration: "none" }}>
-                              {k.sapa.teleponCard.nomorAlternatif}
-                            </a>
-                          ) : (
-                            k.sapa.teleponCard.nomorAlternatif
-                          )}
-                        </strong>
-                      </div>
-                      {waClean ? (
-                        <a
-                          href={`https://wa.me/${waClean}?text=${encodeURIComponent("Halo Pemerintah Desa Tambakrigadung, saya ingin menghubungi layanan warga.")}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="sapa-card__btn"
-                        >
-                          <span>{k.sapa.teleponCard.ctaLabel}</span>
-                          <ArrowRight size={15} aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          disabled
-                          className="sapa-card__btn"
-                          style={{ opacity: 0.5, cursor: "not-allowed" }}
-                        >
-                          <span>{k.sapa.teleponCard.ctaLabel}</span>
-                          <ArrowRight size={15} aria-hidden="true" />
-                        </button>
-                      )}
-                    </article>
-
-                    {/* Card Email */}
-                    <article className="sapa-card">
-                      <div className="sapa-card__top">
-                        <span className="sapa-card__icon">
-                          <Mail size={18} aria-hidden="true" />
-                        </span>
-                        <span className="sapa-card__badge">{k.sapa.emailCard.badge}</span>
-                      </div>
-                      <span className="sapa-card__eyebrow">{k.sapa.emailCard.eyebrow}</span>
-                      <h3 className="sapa-card__big sapa-card__big--email">
-                        {emailUtama}
-                      </h3>
-                      <p className="sapa-card__desc">{k.sapa.emailCard.deskripsi}</p>
-                      <div className="sapa-card__subbox">
-                        <span>{k.sapa.emailCard.labelAlternatif}</span>
-                        <strong>
-                          {emailAlternatif && emailAlternatif.includes("@") ? (
-                            <a href={`mailto:${emailAlternatif}`} style={{ color: "inherit", textDecoration: "none" }}>
-                              {emailAlternatif}
-                            </a>
-                          ) : (
-                            emailAlternatif
-                          )}
-                        </strong>
-                      </div>
-                      {emailUtama ? (
-                        <a
-                          href={`mailto:${emailUtama}?subject=${encodeURIComponent("Permohonan Informasi / Korespondensi Desa Tambakrigadung")}`}
-                          className="sapa-card__btn"
-                        >
-                          <span>{k.sapa.emailCard.ctaLabel}</span>
-                          <ArrowRight size={15} aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          disabled
-                          className="sapa-card__btn"
-                          style={{ opacity: 0.5, cursor: "not-allowed" }}
-                        >
-                          <span>{k.sapa.emailCard.ctaLabel}</span>
-                          <ArrowRight size={15} aria-hidden="true" />
-                        </button>
-                      )}
-                    </article>
-
-                    {/* Card Sosial Media */}
-                    <article className="sapa-card">
-                      <div className="sapa-card__top">
-                        <span className="sapa-card__icon">
-                          <MessageSquare size={18} aria-hidden="true" />
-                        </span>
-                        <span className="sapa-card__badge">{k.sapa.sosmedCard.badge}</span>
-                      </div>
-                      <span className="sapa-card__eyebrow">{k.sapa.sosmedCard.eyebrow}</span>
-                      <h3 className="sapa-card__big">{k.sapa.sosmedCard.judul}</h3>
-                      <p className="sapa-card__desc">{k.sapa.sosmedCard.deskripsi}</p>
-
-                      <div className="sapa-social-grid">
-                        {socialLinks.map(({ code, label, url, Icon }) => {
-                          const safeHref = normalizeSafeUrl(url);
-                          if (!safeHref) {
-                            return (
-                              <button
-                                key={code}
-                                type="button"
-                                disabled
-                                aria-disabled="true"
-                                title={`${label} belum diatur`}
-                                className="sapa-social-tile"
-                                style={{ opacity: 0.45, cursor: "not-allowed" }}
-                              >
-                                <Icon size={16} aria-hidden="true" />
-                                <span>{code}</span>
-                              </button>
-                            );
-                          }
-                          return (
-                            <a
-                              key={code}
-                              href={safeHref}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              aria-label={`${label} Resmi`}
-                              className="sapa-social-tile"
-                            >
-                              <Icon size={16} aria-hidden="true" />
-                              <span>{code}</span>
-                            </a>
-                          );
-                        })}
-                      </div>
-
-                      <p className="sapa-card__handle">
-                        Handle Resmi: <strong>{k.sapa.sosmedCard.handle}</strong>
-                      </p>
-                    </article>
-                  </div>
                 </section>
 
                 {/* 4. Kantor Balai Desa, Jadwal Pelayanan & Peta */}
