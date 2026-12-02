@@ -26,6 +26,7 @@ async function request(endpoint, { method = 'GET', body, isFormData = false } = 
 
   const response = await fetch(`${BASE_URL}${endpoint}`, {
     method,
+    cache: 'no-store',
     headers,
     credentials: 'include',
     body: body ? (isFormData ? body : JSON.stringify(body)) : undefined,

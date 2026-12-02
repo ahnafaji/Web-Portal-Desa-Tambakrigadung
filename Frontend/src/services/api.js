@@ -24,6 +24,7 @@ function resolveImagePaths(value) {
 async function request(path, { signal } = {}) {
   const res = await fetch(`${BASE_URL}${path}`, {
     signal,
+    cache: "no-store",
     headers: { Accept: "application/json" },
     credentials: "include", // Essential for HttpOnly Cookie authentication
   });

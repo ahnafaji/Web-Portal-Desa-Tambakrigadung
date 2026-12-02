@@ -43,7 +43,9 @@ export default function KontakPage() {
             const k = mergeKontakConfig(d?.kontakConfig || d);
             const waClean = normalizeWaNumber(k.sapa.teleponCard.waNumber || k.sapa.teleponCard.nomorUtama);
             const telUtamaHref = normalizeTelHref(k.sapa.teleponCard.nomorUtama);
+            const telAlternatifHref = normalizeTelHref(k.sapa.teleponCard.nomorAlternatif);
             const emailUtama = String(k.sapa.emailCard.emailUtama || "").trim();
+            const emailAlternatif = String(k.sapa.emailCard.emailAlternatif || "").trim();
             const mapsHref = normalizeSafeUrl(k.balai.mapsHref);
             const mapEmbedUrl = normalizeSafeUrl(k.balai.mapEmbedUrl) || DEFAULT_KONTAK_CONFIG.balai.mapEmbedUrl;
             const telPiketHref = normalizeTelHref(
@@ -154,7 +156,15 @@ export default function KontakPage() {
                       <p className="sapa-card__desc">{k.sapa.teleponCard.deskripsi}</p>
                       <div className="sapa-card__subbox">
                         <span>{k.sapa.teleponCard.labelAlternatif}</span>
-                        <strong>{k.sapa.teleponCard.nomorAlternatif}</strong>
+                        <strong>
+                          {telAlternatifHref ? (
+                            <a href={telAlternatifHref} style={{ color: "inherit", textDecoration: "none" }}>
+                              {k.sapa.teleponCard.nomorAlternatif}
+                            </a>
+                          ) : (
+                            k.sapa.teleponCard.nomorAlternatif
+                          )}
+                        </strong>
                       </div>
                       {waClean ? (
                         <a
@@ -194,7 +204,15 @@ export default function KontakPage() {
                       <p className="sapa-card__desc">{k.sapa.emailCard.deskripsi}</p>
                       <div className="sapa-card__subbox">
                         <span>{k.sapa.emailCard.labelAlternatif}</span>
-                        <strong>{k.sapa.emailCard.emailAlternatif}</strong>
+                        <strong>
+                          {emailAlternatif && emailAlternatif.includes("@") ? (
+                            <a href={`mailto:${emailAlternatif}`} style={{ color: "inherit", textDecoration: "none" }}>
+                              {emailAlternatif}
+                            </a>
+                          ) : (
+                            emailAlternatif
+                          )}
+                        </strong>
                       </div>
                       {emailUtama ? (
                         <a

@@ -41,7 +41,22 @@ export default function KontakAdminPage() {
   }, []);
 
   const updateField = (field, value) =>
-    setForm((prev) => ({ ...prev, [field]: value }));
+    setForm((prev) => {
+      const next = { ...prev, [field]: value };
+      if (field === 'nomorUtama') {
+        const waLinked =
+          !String(prev.waNumber || '').trim() ||
+          normalizeWaNumber(prev.waNumber) === normalizeWaNumber(prev.nomorUtama);
+        if (waLinked) next.waNumber = normalizeWaNumber(value);
+      }
+      if (field === 'teleponSiaga') {
+        const siagaLinked =
+          !String(prev.waSiaga || '').trim() ||
+          normalizeWaNumber(prev.waSiaga) === normalizeWaNumber(prev.teleponSiaga);
+        if (siagaLinked) next.waSiaga = normalizeWaNumber(value);
+      }
+      return next;
+    });
 
   const updateJadwal = (idx, field, value) =>
     setForm((prev) => ({
