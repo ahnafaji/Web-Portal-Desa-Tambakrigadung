@@ -1,23 +1,38 @@
 import rateLimit from "express-rate-limit";
 
-// Global limiter: 100 requests per 15 minutes per IP
+// Lenient limiter for public read-only GET/HEAD requests: 600 requests per 15 minutes per IP
+export const publicReadLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 600,
+  standardHeaders: true,
+  legacyHeaders: false,
+  skip: (req) => req.method !== "GET" && req.method !== "HEAD",
+  message: {
+    success: false,
+    message: "Terlalu banyak permintaan data dari alamat IP ini. Silakan coba lagi beberapa saat.",
+  },
+});
+
+// Mutating requests limiter (POST/PUT/PATCH/DELETE): 100 requests per 15 minutes per IP
 export const globalLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 100,
   standardHeaders: true,
   legacyHeaders: false,
+  skip: (req) => req.method === "GET" || req.method === "HEAD",
   message: {
     success: false,
     message: "Terlalu banyak permintaan dari alamat IP ini. Silakan coba lagi beberapa saat.",
   },
 });
 
-// Strict limiter for admin login: max 5 requests per 15 minutes
+// Strict limiter for admin login: max 5 failed attempts per 15 minutes
 export const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   max: 5,
   standardHeaders: true,
   legacyHeaders: false,
+  skipSuccessfulRequests: true,
   message: {
     success: false,
     message: "Terlalu banyak percobaan masuk yang gagal. Silakan tunggu 15 menit.",
