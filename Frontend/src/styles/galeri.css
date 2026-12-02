@@ -7,8 +7,8 @@
   justify-content: space-between;
   gap: var(--sp-3);
 }
-.galeri-head__intro { flex: 1 1 460px; max-width: 660px; }
-.galeri-head__title { margin: var(--sp-1) 0 4px; color: var(--c-text); }
+.galeri-head__intro { flex: 1 1 460px; max-width: 660px; border-left: 4px solid var(--c-brand-dark); padding-left: var(--sp-2); }
+.galeri-head__title { margin: 0 0 4px; color: var(--c-text); }
 .galeri-head__desc { font-size: var(--fs-xs); line-height: 1.6; color: var(--c-muted); }
 
 .galeri-head__stats {

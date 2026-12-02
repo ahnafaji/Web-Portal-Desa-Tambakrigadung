@@ -4,7 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import morgan from "morgan";
 import { env } from "./config/env.js";
-import { globalLimiter } from "./middlewares/rateLimiter.js";
+import { globalLimiter, publicReadLimiter } from "./middlewares/rateLimiter.js";
 import { errorHandler } from "./middlewares/errorHandler.js";
 
 // Routes
@@ -26,7 +26,13 @@ app.set("trust proxy", 1);
 app.use(helmet());
 
 // 3. Strict CORS Configuration (Only allow configured frontend origin with credentials)
-const allowedOrigins = [env.FRONTEND_URL, "http://localhost:5173", "http://localhost:3000"].filter(Boolean);
+const allowedOrigins = [
+  env.FRONTEND_URL,
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:3000",
+  "http://127.0.0.1:3000",
+].filter(Boolean);
 
 app.use(
   cors({
@@ -44,7 +50,8 @@ app.use(
   })
 );
 
-// 4. Rate Limiting
+// 4. Rate Limiting (lenient for public GET/HEAD, strict for mutations)
+app.use(publicReadLimiter);
 app.use(globalLimiter);
 
 // 5. Request Parsers (Restricting JSON payload size to 10kb to mitigate DoS)

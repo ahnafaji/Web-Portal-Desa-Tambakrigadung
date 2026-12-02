@@ -36,7 +36,6 @@ function PotensiContent({ data, aktif, pilih }) {
       <PotensiHeader
         header={data.header}
         kategori={data.kategori}
-        jumlahBidang={data.kategori.length}
         aktif={aktif}
         onPilih={pilih}
       />

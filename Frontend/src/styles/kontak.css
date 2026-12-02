@@ -7,8 +7,8 @@
   justify-content: space-between;
   gap: var(--sp-3);
 }
-.kontak-head__intro { flex: 1 1 460px; max-width: 640px; }
-.kontak-head__title { margin: var(--sp-1) 0; color: var(--c-text); }
+.kontak-head__intro { flex: 1 1 460px; max-width: 640px; border-left: 4px solid var(--c-brand-dark); padding-left: var(--sp-2); }
+.kontak-head__title { margin: 0 0 4px; color: var(--c-text); }
 .kontak-head__desc { font-size: var(--fs-xs); line-height: 1.65; color: var(--c-muted); }
 
 .kontak-head__badges {

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Home, ChevronRight, FolderArchive } from "lucide-react";
+import { Home, ChevronRight } from "lucide-react";
 import { getIcon } from "../../utils/icons.js";
 
 export default function GaleriHeader({ header }) {
@@ -13,9 +13,6 @@ export default function GaleriHeader({ header }) {
 
       <div className="galeri-head__top">
         <div className="galeri-head__intro">
-          <p className="pill pill--green">
-            <FolderArchive size={13} aria-hidden="true" /> {header.badge}
-          </p>
           <h1 className="text-heading-lg galeri-head__title">{header.judul}</h1>
           <p className="galeri-head__desc">{header.deskripsi}</p>
         </div>
