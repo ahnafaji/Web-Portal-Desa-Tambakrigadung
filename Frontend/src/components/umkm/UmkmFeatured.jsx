@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Sparkles, MessageCircle, ArrowUpRight } from "lucide-react";
+import { MessageCircle, ArrowUpRight } from "lucide-react";
 import SmartImage from "../common/SmartImage.jsx";
 
 export default function UmkmFeatured({ featured }) {
@@ -13,7 +13,7 @@ export default function UmkmFeatured({ featured }) {
     <section className="umkm-featured" aria-labelledby="umkm-featured-title">
       <div className="umkm-featured__body">
         <span className="pill pill--glass">
-          <Sparkles size={13} aria-hidden="true" /> {featured.badge}
+          {featured.badge}
         </span>
 
         <h2 id="umkm-featured-title" className="text-heading-md umkm-featured__title">

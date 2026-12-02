@@ -6,7 +6,7 @@ import {
   Store,
   Image as ImageIcon,
   Newspaper,
-  Megaphone,
+  Phone,
   Wallet,
   Users,
   UserCog,
@@ -38,7 +38,7 @@ const NAV_GROUPS = [
   {
     label: 'LAYANAN & DATA',
     items: [
-      { to: '/admin/pengaduan', label: 'Pengaduan Warga', icon: Megaphone },
+      { to: '/admin/kontak', label: 'Kontak', icon: Phone },
       { to: '/admin/apbd', label: 'APBD Desa', icon: Wallet },
       { to: '/admin/kependudukan', label: 'Data Kependudukan', icon: Users },
       { to: '/admin/profil', label: 'Profil & Perangkat', icon: UserCog },
@@ -48,7 +48,7 @@ const NAV_GROUPS = [
 
 const PAGE_TITLES = {
   '/admin/dashboard': 'Ringkasan Dashboard',
-  '/admin/pengaduan': 'Manajemen Pengaduan Warga',
+  '/admin/kontak': 'Kelola Kontak Resmi Desa',
   '/admin/umkm': 'Manajemen UMKM Desa',
   '/admin/umkm/tambah': 'Manajemen UMKM Desa',
   '/admin/galeri': 'Kelola Galeri Foto',
@@ -60,7 +60,7 @@ const PAGE_TITLES = {
 
 export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [pendingPengaduan, setPendingPengaduan] = useState(0);
+  const [pendingUmkm, setPendingUmkm] = useState(0);
   const location = useLocation();
   const navigate = useNavigate();
   const auth = useAuth();
@@ -70,25 +70,25 @@ export default function AdminLayout() {
 
     const fetchPendingCount = () => {
       adminApi
-        .getPengaduan()
+        .getUmkm()
         .then((res) => {
           if (!active) return;
           const list = Array.isArray(res) ? res : Array.isArray(res?.items) ? res.items : [];
           const count = list.filter((i) =>
-            ['menunggu', 'pending'].includes(String(i.status || '').toLowerCase())
+            ['menunggu', 'pending', 'menunggu verifikasi'].includes(String(i.status || '').toLowerCase())
           ).length;
-          setPendingPengaduan(count);
+          setPendingUmkm(count);
         })
         .catch(() => {
-          if (active) setPendingPengaduan(0);
+          if (active) setPendingUmkm(0);
         });
     };
 
     fetchPendingCount();
-    window.addEventListener('pengaduan:updated', fetchPendingCount);
+    window.addEventListener('umkm:updated', fetchPendingCount);
     return () => {
       active = false;
-      window.removeEventListener('pengaduan:updated', fetchPendingCount);
+      window.removeEventListener('umkm:updated', fetchPendingCount);
     };
   }, [location.pathname]);
 
@@ -147,7 +147,7 @@ export default function AdminLayout() {
                 {group.items.map((item) => {
                   const Icon = item.icon;
                   const badgeCount =
-                    item.to === '/admin/pengaduan' ? pendingPengaduan : item.badge;
+                    item.to === '/admin/umkm' ? pendingUmkm : item.badge;
                   return (
                     <NavLink
                       key={item.to}

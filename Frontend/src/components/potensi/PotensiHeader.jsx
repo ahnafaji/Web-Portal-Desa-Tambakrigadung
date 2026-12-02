@@ -1,9 +1,19 @@
 import { Link } from "react-router-dom";
 import { Home, ChevronRight } from "lucide-react";
 
+const KATEGORI_LABEL_MAP = {
+  wisata: "Wisata",
+  "Wisata Alam & Budaya": "Wisata",
+  peternakan: "Peternakan",
+  "Peternakan Terintegrasi": "Peternakan",
+};
+
 // Breadcrumb, judul halaman, dan filter kategori.
 export default function PotensiHeader({ header, kategori, aktif, onPilih }) {
-  const tabs = [{ key: "semua", label: "Semua Potensi" }, ...kategori];
+  const tabs = [
+    { key: "semua", label: "Semua Potensi" },
+    ...kategori.map((k) => ({ ...k, label: KATEGORI_LABEL_MAP[k.key] || KATEGORI_LABEL_MAP[k.label] || k.label })),
+  ];
   return (
     <header className="potensi-head">
       <nav className="breadcrumb" aria-label="Breadcrumb">

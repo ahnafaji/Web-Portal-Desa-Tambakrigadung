@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Home, ChevronRight, ShieldCheck } from "lucide-react";
+import { Home, ChevronRight } from "lucide-react";
 
 export default function UmkmHeader({ header }) {
   return (
@@ -21,8 +21,7 @@ export default function UmkmHeader({ header }) {
 
         <aside className="umkm-summary" aria-label="Ringkasan statistik UMKM desa">
           <div className="umkm-summary__head">
-            <span className="umkm-summary__title">{header.summaryTitle}</span>
-            <span className="umkm-summary__verified">{header.summaryBadge}</span>
+            <span className="umkm-summary__title">Data Usaha Desa</span>
           </div>
 
           <div className="umkm-summary__grid">
@@ -35,10 +34,6 @@ export default function UmkmHeader({ header }) {
               <span>{header.totalDusunLabel}</span>
             </div>
           </div>
-
-          <p className="umkm-summary__foot">
-            <ShieldCheck size={14} aria-hidden="true" /> {header.summaryFoot}
-          </p>
         </aside>
       </div>
     </header>

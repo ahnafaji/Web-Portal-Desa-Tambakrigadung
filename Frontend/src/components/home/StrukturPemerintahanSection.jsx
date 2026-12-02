@@ -9,7 +9,6 @@ import {
   Award,
   Calendar,
   CheckCircle2,
-  Building2,
 } from 'lucide-react';
 import { api } from '../../services/api.js';
 import useFetch from '../../hooks/useFetch.js';
@@ -269,7 +268,7 @@ export default function StrukturPemerintahanSection({
           <div className="sp-sotk-head">
             <div>
               <span className="sp-eyebrow-dark">
-                <Building2 size={14} /> BAGAN ORGANISASI
+                BAGAN ORGANISASI
               </span>
               <h3>Struktur Organisasi dan Tata Kerja (SOTK) Pemerintah Desa Tambakrigadung</h3>
             </div>

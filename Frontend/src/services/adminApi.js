@@ -42,6 +42,10 @@ export const adminApi = {
   // Dashboard
   getDashboardSummary: () => request('/admin/dashboard'),
 
+  // Kontak Resmi Desa
+  getKontakPage: () => request('/kontak/halaman'),
+  updateKontak: (data) => request('/kontak', { method: 'PUT', body: data }),
+
   // Pengaduan Warga
   getPengaduan: (params = '') => request(`/pengaduan${params ? `?${params}` : ''}`),
   updatePengaduanStatus: (id, status) =>

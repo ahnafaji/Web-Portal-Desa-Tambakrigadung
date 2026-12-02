@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Home, ChevronRight, Newspaper, RefreshCw } from "lucide-react";
+import { Home, ChevronRight } from "lucide-react";
 
 export default function BeritaHeader({ header }) {
   return (
@@ -18,10 +18,7 @@ export default function BeritaHeader({ header }) {
 
         <div className="berita-head__badges">
           <span className="berita-stat-badge berita-stat-badge--white">
-            <Newspaper size={15} aria-hidden="true" /> {header.totalLabel}
-          </span>
-          <span className="berita-stat-badge berita-stat-badge--green">
-            <RefreshCw size={14} aria-hidden="true" /> {header.updateLabel}
+            {header.totalLabel}
           </span>
         </div>
       </div>

@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
-import { Store, BookOpen, Sparkles } from "lucide-react";
-import { getIcon } from "../../utils/icons.js";
+import { Store, BookOpen } from "lucide-react";
 
 export default function UmkmCta({ cta, onOpenPanduan, variant = "banner" }) {
   if (variant === "compact") {
@@ -28,24 +27,11 @@ export default function UmkmCta({ cta, onOpenPanduan, variant = "banner" }) {
     <section className="umkm-cta" aria-labelledby="umkm-cta-title">
       <div className="umkm-cta__body">
         <span className="pill pill--glass">
-          <Sparkles size={13} aria-hidden="true" /> {cta.badge}
+          {cta.badge}
         </span>
 
         <h2 id="umkm-cta-title" className="text-heading-md">{cta.judul}</h2>
         <p className="umkm-cta__desc">{cta.deskripsi}</p>
-
-        {cta.highlights?.length > 0 && (
-          <div className="umkm-cta__highlights">
-            {cta.highlights.map((h) => {
-              const Icon = getIcon(h.ikon);
-              return (
-                <span key={h.label}>
-                  <Icon size={14} aria-hidden="true" /> {h.label}
-                </span>
-              );
-            })}
-          </div>
-        )}
       </div>
 
       <div className="umkm-cta__actions">

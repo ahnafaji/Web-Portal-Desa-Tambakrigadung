@@ -1,13 +1,30 @@
+import { Link } from "react-router-dom";
+import {
+  Phone,
+  Mail,
+  Landmark,
+  ShieldCheck,
+  Clock,
+  ArrowDown,
+  ArrowRight,
+  MapPin,
+  MessageSquare,
+  Calendar,
+  Instagram,
+  Facebook,
+  Youtube,
+  Share2,
+} from "lucide-react";
 import { api } from "../services/api.js";
 import useFetch from "../hooks/useFetch.js";
 import AsyncBlock from "../components/common/AsyncBlock.jsx";
-import KontakHeader from "../components/kontak/KontakHeader.jsx";
-import KontakChannels from "../components/kontak/KontakChannels.jsx";
-import PamongDirectory from "../components/kontak/PamongDirectory.jsx";
-import PengaduanSop from "../components/kontak/PengaduanSop.jsx";
-import PengaduanForm from "../components/kontak/PengaduanForm.jsx";
-import KontakSidebar from "../components/kontak/KontakSidebar.jsx";
-import MaklumatBanner from "../components/kontak/MaklumatBanner.jsx";
+import { mergeKontakConfig } from "../data/kontakConfig.js";
+
+const TOP_ICONS = {
+  telepon: Phone,
+  email: Mail,
+  kantor: Landmark,
+};
 
 export default function KontakPage() {
   const state = useFetch(api.getKontakPage);
@@ -16,28 +33,273 @@ export default function KontakPage() {
     <div className="page kontak-page">
       <div className="container">
         <AsyncBlock state={state} minHeight={640}>
-          {(d) => (
-            <>
-              <KontakHeader header={d.header} />
+          {(d) => {
+            const k = mergeKontakConfig(d?.kontakConfig || d);
+            const waClean = String(k.sapa.teleponCard.waNumber || "").replace(/\D/g, "");
+            const waDaruratClean = String(k.darurat.waSiaga || "").replace(/\D/g, "");
+            const telDaruratClean = String(k.darurat.teleponSiaga || "").replace(/[^+\d]/g, "");
 
-              <KontakChannels channels={d.channels} />
+            return (
+              <div className="kontak-v2">
+                {/* 1. Hero Banner */}
+                <section className="kontak-hero" aria-labelledby="kontak-hero-title">
+                  <span className="kontak-hero__watermark" aria-hidden="true">KONTAK</span>
+                  <div className="kontak-hero__top">
+                    <span className="kontak-hero__pill">
+                      <span className="kontak-hero__dot" aria-hidden="true" />
+                      {k.hero.badge}
+                    </span>
+                    <nav className="kontak-hero__crumb" aria-label="Breadcrumb">
+                      <Link to="/">Beranda</Link>
+                      <span>/</span>
+                      <span aria-current="page">Kontak &amp; Aspirasi</span>
+                    </nav>
+                  </div>
 
-              <PamongDirectory pamong={d.pamong} />
+                  <div className="kontak-hero__body">
+                    <h1 id="kontak-hero-title" className="kontak-hero__title">
+                      <span>{k.hero.judulUtama}</span>
+                      <em className="kontak-hero__accent">{k.hero.judulAksen}</em>
+                    </h1>
+                    <p className="kontak-hero__desc">{k.hero.deskripsi}</p>
+                  </div>
 
-              <PengaduanSop sop={d.sop} />
+                  <div className="kontak-hero__foot">
+                    <div className="kontak-hero__features">
+                      <span>
+                        <ShieldCheck size={15} aria-hidden="true" /> {k.hero.fitur1}
+                      </span>
+                      <span>
+                        <Clock size={15} aria-hidden="true" /> {k.hero.fitur2}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-pill btn-pill--white"
+                      onClick={() =>
+                        document.getElementById("lokasi-balai")?.scrollIntoView({ behavior: "smooth", block: "start" })
+                      }
+                    >
+                      {k.hero.ctaLabel} <ArrowDown size={15} aria-hidden="true" />
+                    </button>
+                  </div>
+                </section>
 
-              <div className="kontak-workspace">
-                <PengaduanForm
-                  dusunOptions={d.dusunOptions}
-                  kategoriOptions={d.kategoriAduanOptions}
-                  prioritasOptions={d.prioritasOptions}
-                />
-                <KontakSidebar sidebar={d.sidebar} />
+                {/* 2. 3 Kartu Ringkasan Atas */}
+                <section className="kontak-top-grid" aria-label="Ringkasan saluran kontak utama">
+                  {k.ringkasan.map((item) => {
+                    const Icon = TOP_ICONS[item.key] || Phone;
+                    return (
+                      <article className="kontak-top-card" key={item.key}>
+                        <span className="kontak-top-card__icon">
+                          <Icon size={18} aria-hidden="true" />
+                        </span>
+                        <span className="kontak-top-card__eyebrow">{item.eyebrow}</span>
+                        <h2 className="kontak-top-card__title">{item.judul}</h2>
+                        <p className="kontak-top-card__val">{item.nilai}</p>
+                        <p className="kontak-top-card__desc">{item.deskripsi}</p>
+                      </article>
+                    );
+                  })}
+                </section>
+
+                {/* 3. Section Sapa Pengurus Desa */}
+                <section id="saluran-kontak" className="kontak-sapa" aria-labelledby="sapa-heading">
+                  <div className="kontak-sapa__head">
+                    <span className="kontak-sapa__eyebrow">/ {k.sapa.eyebrow} /</span>
+                    <h2 id="sapa-heading" className="text-heading-lg kontak-sapa__title">
+                      {k.sapa.judul}
+                    </h2>
+                    <p className="kontak-sapa__desc">{k.sapa.deskripsi}</p>
+                  </div>
+
+                  <div className="kontak-sapa__grid">
+                    {/* Card Telepon & WA */}
+                    <article className="sapa-card">
+                      <div className="sapa-card__top">
+                        <span className="sapa-card__icon">
+                          <Phone size={18} aria-hidden="true" />
+                        </span>
+                        <span className="sapa-card__badge">{k.sapa.teleponCard.badge}</span>
+                      </div>
+                      <span className="sapa-card__eyebrow">{k.sapa.teleponCard.eyebrow}</span>
+                      <h3 className="sapa-card__big">{k.sapa.teleponCard.nomorUtama}</h3>
+                      <p className="sapa-card__desc">{k.sapa.teleponCard.deskripsi}</p>
+                      <div className="sapa-card__subbox">
+                        <span>{k.sapa.teleponCard.labelAlternatif}</span>
+                        <strong>{k.sapa.teleponCard.nomorAlternatif}</strong>
+                      </div>
+                      <a
+                        href={`https://wa.me/${waClean}?text=${encodeURIComponent("Halo Pemerintah Desa Tambakrigadung, saya ingin menghubungi layanan warga.")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="sapa-card__btn"
+                      >
+                        <span>{k.sapa.teleponCard.ctaLabel}</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </a>
+                    </article>
+
+                    {/* Card Email */}
+                    <article className="sapa-card">
+                      <div className="sapa-card__top">
+                        <span className="sapa-card__icon">
+                          <Mail size={18} aria-hidden="true" />
+                        </span>
+                        <span className="sapa-card__badge">{k.sapa.emailCard.badge}</span>
+                      </div>
+                      <span className="sapa-card__eyebrow">{k.sapa.emailCard.eyebrow}</span>
+                      <h3 className="sapa-card__big sapa-card__big--email">
+                        {k.sapa.emailCard.emailUtama}
+                      </h3>
+                      <p className="sapa-card__desc">{k.sapa.emailCard.deskripsi}</p>
+                      <div className="sapa-card__subbox">
+                        <span>{k.sapa.emailCard.labelAlternatif}</span>
+                        <strong>{k.sapa.emailCard.emailAlternatif}</strong>
+                      </div>
+                      <a
+                        href={`mailto:${k.sapa.emailCard.emailUtama}?subject=${encodeURIComponent("Permohonan Informasi / Korespondensi Desa Tambakrigadung")}`}
+                        className="sapa-card__btn"
+                      >
+                        <span>{k.sapa.emailCard.ctaLabel}</span>
+                        <ArrowRight size={15} aria-hidden="true" />
+                      </a>
+                    </article>
+
+                    {/* Card Sosial Media */}
+                    <article className="sapa-card">
+                      <div className="sapa-card__top">
+                        <span className="sapa-card__icon">
+                          <MessageSquare size={18} aria-hidden="true" />
+                        </span>
+                        <span className="sapa-card__badge">{k.sapa.sosmedCard.badge}</span>
+                      </div>
+                      <span className="sapa-card__eyebrow">{k.sapa.sosmedCard.eyebrow}</span>
+                      <h3 className="sapa-card__big">{k.sapa.sosmedCard.judul}</h3>
+                      <p className="sapa-card__desc">{k.sapa.sosmedCard.deskripsi}</p>
+
+                      <div className="sapa-social-grid">
+                        <a href={k.sapa.sosmedCard.instagram} target="_blank" rel="noopener noreferrer" className="sapa-social-tile">
+                          <Instagram size={16} aria-hidden="true" />
+                          <span>IG</span>
+                        </a>
+                        <a href={k.sapa.sosmedCard.facebook} target="_blank" rel="noopener noreferrer" className="sapa-social-tile">
+                          <Facebook size={16} aria-hidden="true" />
+                          <span>FB</span>
+                        </a>
+                        <a href={k.sapa.sosmedCard.youtube} target="_blank" rel="noopener noreferrer" className="sapa-social-tile">
+                          <Youtube size={16} aria-hidden="true" />
+                          <span>YT</span>
+                        </a>
+                        <a href={k.sapa.sosmedCard.tiktok} target="_blank" rel="noopener noreferrer" className="sapa-social-tile">
+                          <Share2 size={16} aria-hidden="true" />
+                          <span>TT</span>
+                        </a>
+                      </div>
+
+                      <p className="sapa-card__handle">
+                        Handle Resmi: <strong>{k.sapa.sosmedCard.handle}</strong>
+                      </p>
+                    </article>
+                  </div>
+                </section>
+
+                {/* 4. Kantor Balai Desa, Jadwal Pelayanan & Peta */}
+                <section id="lokasi-balai" className="kontak-lokasi" aria-labelledby="lokasi-heading">
+                  <div className="kontak-lokasi__top">
+                    <article className="balai-info-card">
+                      <span className="balai-status-pill">
+                        <span className="balai-status-pill__dot" aria-hidden="true" />
+                        {k.balai.statusBadge}
+                      </span>
+                      <h2 id="lokasi-heading" className="balai-info-card__title">
+                        {k.balai.judul}
+                      </h2>
+                      <p className="balai-info-card__addr">
+                        <MapPin size={15} aria-hidden="true" />
+                        <span>{k.balai.alamat}</span>
+                      </p>
+                      <div className="balai-info-card__actions">
+                        <a
+                          href={k.balai.mapsHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-pill btn-pill--primary btn-pill--xs"
+                        >
+                          <MapPin size={14} aria-hidden="true" /> Petunjuk Arah Google Maps
+                        </a>
+                        <a
+                          href={`tel:+${String(k.balai.teleponPiket || "").replace(/\D/g, "")}`}
+                          className="btn-pill btn-pill--soft btn-pill--xs"
+                        >
+                          <Phone size={14} aria-hidden="true" /> Kontak Petugas Piket
+                        </a>
+                      </div>
+                    </article>
+
+                    <article className="jadwal-card">
+                      <div className="jadwal-card__head">
+                        <span className="jadwal-card__title">
+                          <Calendar size={15} aria-hidden="true" /> {k.balai.jadwalTitle}
+                        </span>
+                        <span className="jadwal-card__tz">{k.balai.zonaWaktu}</span>
+                      </div>
+
+                      <div className="jadwal-card__grid">
+                        {k.balai.jadwal.map((j) => (
+                          <div className="jadwal-tile" key={j.hari}>
+                            <span className="jadwal-tile__day">{j.hari}</span>
+                            <strong className="jadwal-tile__time">{j.jam}</strong>
+                            {j.keterangan ? (
+                              <span className="jadwal-tile__note">{j.keterangan}</span>
+                            ) : null}
+                          </div>
+                        ))}
+                      </div>
+                    </article>
+                  </div>
+
+                  <div className="kontak-map-card">
+                    <iframe
+                      title="Peta Lokasi Balai Desa Tambakrigadung"
+                      src={k.balai.mapEmbedUrl}
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                    />
+                    <div className="kontak-map-card__legend">
+                      <span>Posisi Kantor: <strong>Balai Desa</strong></span>
+                      <span>Wilayah: <strong>Kec. Tikung</strong></span>
+                    </div>
+                  </div>
+                </section>
+
+                {/* 5. Banner Bantuan Mendesak */}
+                <section className="kontak-darurat" aria-labelledby="darurat-heading">
+                  <span className="kontak-darurat__eyebrow">{k.darurat.eyebrow}</span>
+                  <h2 id="darurat-heading" className="text-heading-lg kontak-darurat__title">
+                    {k.darurat.judul}
+                  </h2>
+                  <p className="kontak-darurat__desc">{k.darurat.deskripsi}</p>
+                  <div className="kontak-darurat__actions">
+                    <a
+                      href={`tel:${telDaruratClean}`}
+                      className="btn-pill btn-pill--primary kontak-darurat__btn-call"
+                    >
+                      <Phone size={15} aria-hidden="true" /> HUBUNGI SIAGA: {k.darurat.teleponSiaga}
+                    </a>
+                    <a
+                      href={`https://wa.me/${waDaruratClean}?text=${encodeURIComponent("DARURAT: Saya membutuhkan bantuan segera di wilayah Desa Tambakrigadung.")}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-pill kontak-darurat__btn-wa"
+                    >
+                      <MessageSquare size={15} aria-hidden="true" /> CHAT WHATSAPP DARURAT
+                    </a>
+                  </div>
+                </section>
               </div>
-
-              <MaklumatBanner maklumat={d.maklumat} />
-            </>
-          )}
+            );
+          }}
         </AsyncBlock>
       </div>
     </div>

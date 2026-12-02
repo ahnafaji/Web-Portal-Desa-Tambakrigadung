@@ -17,7 +17,7 @@ import BeritaDetailPage from "./pages/BeritaDetailPage.jsx";
 import KontakPage from "./pages/KontakPage.jsx";
 import AdminLoginPage from "./pages/AdminLoginPage.jsx";
 import DashboardAdminPage from "./pages/admin/DashboardAdminPage.jsx";
-import PengaduanAdminPage from "./pages/admin/PengaduanAdminPage.jsx";
+import KontakAdminPage from "./pages/admin/KontakAdminPage.jsx";
 import UmkmAdminPage from "./pages/admin/UmkmAdminPage.jsx";
 import UmkmFormPage from "./pages/admin/UmkmFormPage.jsx";
 import GaleriAdminPage from "./pages/admin/GaleriAdminPage.jsx";
@@ -40,7 +40,8 @@ export default function App() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<DashboardAdminPage />} />
-            <Route path="pengaduan" element={<PengaduanAdminPage />} />
+            <Route path="kontak" element={<KontakAdminPage />} />
+            <Route path="pengaduan" element={<Navigate to="/admin/kontak" replace />} />
             <Route path="umkm" element={<UmkmAdminPage />} />
             <Route path="umkm/tambah" element={<UmkmFormPage />} />
             <Route path="umkm/edit/:id" element={<UmkmFormPage />} />

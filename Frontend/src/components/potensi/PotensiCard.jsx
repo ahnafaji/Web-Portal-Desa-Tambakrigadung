@@ -11,14 +11,21 @@ function ActionButton({ a }) {
   return <a href={a.href} className={cls} target="_blank" rel="noopener noreferrer">{content}</a>;
 }
 
+const KATEGORI_LABEL_MAP = {
+  wisata: "Wisata",
+  "Wisata Alam & Budaya": "Wisata",
+  peternakan: "Peternakan",
+  "Peternakan Terintegrasi": "Peternakan",
+};
+
 // Satu kartu potensi. Foto kiri/kanan bergantian lewat CSS (nth-child), di mobile selalu foto di atas.
 export default function PotensiCard({ item }) {
-  const BadgeIcon = getIcon(item.ikon);
+  const kategoriLabel = KATEGORI_LABEL_MAP[item.kategori] || KATEGORI_LABEL_MAP[item.kategoriLabel] || item.kategoriLabel;
   return (
     <article className="potensi-card" aria-labelledby={`potensi-${item.id}`}>
       <div className="potensi-card__media">
         <SmartImage src={item.image} alt={item.judul} />
-        <span className="media-badge"><BadgeIcon size={14} aria-hidden="true" /> {item.kategoriLabel}</span>
+        <span className="media-badge">{kategoriLabel}</span>
       </div>
 
       <div className="potensi-card__body">
@@ -28,15 +35,12 @@ export default function PotensiCard({ item }) {
 
         {item.info?.length > 0 && (
           <dl className="info-grid">
-            {item.info.map((it) => {
-              const Icon = getIcon(it.ikon);
-              return (
-                <div className="info-tile" key={it.label}>
-                  <dt><Icon size={14} aria-hidden="true" /> {it.label}</dt>
-                  <dd>{it.value}</dd>
-                </div>
-              );
-            })}
+            {item.info.map((it) => (
+              <div className="info-tile" key={it.label}>
+                <dt>{it.label}</dt>
+                <dd>{it.value}</dd>
+              </div>
+            ))}
           </dl>
         )}
 

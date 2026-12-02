@@ -1,7 +1,7 @@
 import { useCallback, useState, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import {
-  Home, ChevronRight, CalendarDays, User, Eye, Clock, Tag, Link2, Check, ArrowRight,
+  Home, ChevronRight, CalendarDays, User, Tag, Link2, Check, ArrowLeft, ArrowRight,
 } from "lucide-react";
 import { api } from "../services/api.js";
 import useFetch from "../hooks/useFetch.js";
@@ -45,13 +45,19 @@ export default function BeritaDetailPage() {
 
             return (
               <>
-                <nav className="breadcrumb" aria-label="Breadcrumb">
-                  <Link to="/"><Home size={14} aria-hidden="true" /> Home</Link>
-                  <ChevronRight size={12} aria-hidden="true" />
-                  <Link to="/berita">Kabar &amp; Artikel</Link>
-                  <ChevronRight size={12} aria-hidden="true" />
-                  <span aria-current="page">Detail Berita</span>
-                </nav>
+                <div className="detail-topbar">
+                  <nav className="breadcrumb" aria-label="Breadcrumb">
+                    <Link to="/"><Home size={14} aria-hidden="true" /> Home</Link>
+                    <ChevronRight size={12} aria-hidden="true" />
+                    <Link to="/berita">Kabar &amp; Artikel</Link>
+                    <ChevronRight size={12} aria-hidden="true" />
+                    <span aria-current="page">Detail Berita</span>
+                  </nav>
+
+                  <Link to="/berita" className="detail-back-link">
+                    <ArrowLeft size={14} aria-hidden="true" /> Kembali ke Daftar Berita
+                  </Link>
+                </div>
 
                 <div className="berita-layout">
                   {/* Kolom Kiri: Isi Artikel */}
@@ -69,10 +75,6 @@ export default function BeritaDetailPage() {
                       <span><CalendarDays size={14} aria-hidden="true" /> {formatTanggal(article.tanggal)}</span>
                       <span className="berita-meta__dot">•</span>
                       <span><User size={14} aria-hidden="true" /> {article.penulis}</span>
-                      <span className="berita-meta__dot">•</span>
-                      <span><Eye size={14} aria-hidden="true" /> {article.pembaca} Kali Dilihat</span>
-                      <span className="berita-meta__dot">•</span>
-                      <span><Clock size={14} aria-hidden="true" /> {article.waktuBaca}</span>
                     </div>
 
                     <figure className="article-box__figure">

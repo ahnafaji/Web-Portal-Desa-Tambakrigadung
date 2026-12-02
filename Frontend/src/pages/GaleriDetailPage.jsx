@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
   Home, ChevronRight, ChevronLeft, CalendarDays, MapPin, Image as ImageIcon, User,
-  Link2, Check, Download, FileText, ArrowRight, FolderArchive, Users, Landmark, CheckCircle2,
+  Link2, Check, Download, FileText, ArrowLeft, ArrowRight, FolderArchive, Users, Landmark, CheckCircle2,
 } from "lucide-react";
 import { api } from "../services/api.js";
 import useFetch from "../hooks/useFetch.js";
@@ -57,13 +57,19 @@ export default function GaleriDetailPage() {
 
             return (
               <>
-                <nav className="breadcrumb" aria-label="Breadcrumb">
-                  <Link to="/"><Home size={14} aria-hidden="true" /> Home</Link>
-                  <ChevronRight size={12} aria-hidden="true" />
-                  <Link to="/galeri">Galeri</Link>
-                  <ChevronRight size={12} aria-hidden="true" />
-                  <span aria-current="page">Detail Dokumentasi</span>
-                </nav>
+                <div className="detail-topbar">
+                  <nav className="breadcrumb" aria-label="Breadcrumb">
+                    <Link to="/"><Home size={14} aria-hidden="true" /> Home</Link>
+                    <ChevronRight size={12} aria-hidden="true" />
+                    <Link to="/galeri">Galeri</Link>
+                    <ChevronRight size={12} aria-hidden="true" />
+                    <span aria-current="page">Detail Dokumentasi</span>
+                  </nav>
+
+                  <Link to="/galeri" className="detail-back-link">
+                    <ArrowLeft size={14} aria-hidden="true" /> Kembali ke Daftar Galeri
+                  </Link>
+                </div>
 
                 <section className="galeri-detail-box" aria-labelledby="galeri-detail-title">
                   <div className="galeri-detail-box__badges">

@@ -1,16 +1,15 @@
 import { useState, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Search, MapPin, X } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { api } from "../services/api.js";
 import useFetch from "../hooks/useFetch.js";
 import AsyncBlock from "../components/common/AsyncBlock.jsx";
-import UmkmHeader from "../components/umkm/UMKMHeader.jsx";
+import UmkmHeader from "../components/umkm/UmkmHeader.jsx";
 import UmkmFeatured from "../components/umkm/UmkmFeatured.jsx";
 import UmkmCard from "../components/umkm/UmkmCard.jsx";
 import UmkmCta from "../components/umkm/UmkmCta.jsx";
 import PanduanModal from "../components/umkm/PanduanModal.jsx";
 import BeritaPagination from "../components/berita/BeritaPagination.jsx";
-import { getIcon } from "../utils/icons.js";
 
 const PER_PAGE = 5;
 
@@ -225,25 +224,16 @@ function UmkmContent({
             <h2 id="sentra-heading" className="text-heading-sm">{d.dusunSentra.judul}</h2>
             <p className="sentra-panel__sub">{d.dusunSentra.subjudul}</p>
           </div>
-          <span className="sentra-panel__badge">
-            <MapPin size={14} aria-hidden="true" /> {d.dusunSentra.badgeKanan}
-          </span>
         </div>
 
         <div className="sentra-grid">
-          {d.dusunSentra.items.map((ds) => {
-            const Icon = getIcon(ds.ikon);
-            return (
-              <article className="sentra-card" key={ds.key}>
-                <span className="sentra-card__icon">
-                  <Icon size={18} aria-hidden="true" />
-                </span>
-                <h3>{ds.nama}</h3>
-                <p>{ds.deskripsi}</p>
-                <span className="sentra-card__count">{ds.jumlah}</span>
-              </article>
-            );
-          })}
+          {d.dusunSentra.items.map((ds) => (
+            <article className="sentra-card" key={ds.key}>
+              <h3>{ds.nama}</h3>
+              <p>{ds.deskripsi}</p>
+              <span className="sentra-card__count">{ds.jumlah}</span>
+            </article>
+          ))}
         </div>
       </section>
 

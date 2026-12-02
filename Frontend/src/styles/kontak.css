@@ -547,3 +547,550 @@
   .sop-grid { grid-template-columns: repeat(4, 1fr); }
   .kontak-workspace { grid-template-columns: 1.45fr 1fr; }
 }
+
+
+/* =========================================================
+   Kontak Page v2 Layout (Sesuai Referensi Desain Baru)
+   ========================================================= */
+.kontak-v2 {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+/* 1. Hero Banner */
+.kontak-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #1b4332 0%, #245940 55%, #163a2a 100%);
+  color: #fff;
+  box-shadow: var(--shadow-card);
+}
+.kontak-hero__watermark {
+  position: absolute;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%) rotate(90deg);
+  font-size: 48px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.035);
+  pointer-events: none;
+  user-select: none;
+}
+.kontak-hero__top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+.kontak-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #e8f5ee;
+}
+.kontak-hero__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #52d18c;
+}
+.kontak-hero__crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(0, 0, 0, 0.18);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.85);
+}
+.kontak-hero__crumb a:hover {
+  text-decoration: underline;
+}
+.kontak-hero__body {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+.kontak-hero__title {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 10px;
+  font-size: clamp(30px, 4.5vw, 46px);
+  line-height: 1.12;
+  font-weight: 800;
+  color: #fff;
+}
+.kontak-hero__accent {
+  font-style: italic;
+  font-weight: 500;
+  color: #9ce0b8;
+}
+.kontak-hero__desc {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+}
+.kontak-hero__foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.kontak-hero__features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+.kontak-hero__features span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 2. 3 Kartu Ringkasan Atas */
+.kontak-top-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+.kontak-top-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--neutral-200);
+  box-shadow: var(--shadow-card);
+}
+.kontak-top-card__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  background: var(--secondary-100);
+  color: var(--c-brand-dark);
+}
+.kontak-top-card__eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--c-muted);
+  text-transform: uppercase;
+}
+.kontak-top-card__title {
+  margin: 0;
+  font-size: var(--fs-md);
+  font-weight: 700;
+  color: var(--c-text);
+}
+.kontak-top-card__val {
+  margin: 0;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--c-brand);
+  word-break: break-word;
+}
+.kontak-top-card__desc {
+  margin: 2px 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: var(--c-muted);
+}
+
+/* 3. Section Sapa Pengurus Desa */
+.kontak-sapa {
+  padding: 28px;
+  border-radius: 22px;
+  background: #f1f4f2;
+  border: 1px solid #e3e9e5;
+}
+.kontak-sapa__head {
+  max-width: 720px;
+  margin-bottom: var(--sp-4);
+}
+.kontak-sapa__eyebrow {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--c-brand);
+}
+.kontak-sapa__title {
+  margin: 0 0 8px;
+  color: var(--c-text);
+}
+.kontak-sapa__desc {
+  margin: 0;
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+  color: var(--c-muted);
+}
+.kontak-sapa__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+.sapa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--neutral-200);
+  box-shadow: var(--shadow-card);
+}
+.sapa-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.sapa-card__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--secondary-100);
+  color: var(--c-brand-dark);
+}
+.sapa-card__badge {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--neutral-100);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--c-muted);
+}
+.sapa-card__eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--c-muted);
+  text-transform: uppercase;
+}
+.sapa-card__big {
+  margin: 0;
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  color: var(--c-text);
+  line-height: 1.25;
+}
+.sapa-card__big--email {
+  font-size: var(--fs-md);
+  word-break: break-word;
+}
+.sapa-card__desc {
+  margin: 0;
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: var(--c-muted);
+}
+.sapa-card__subbox {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--neutral-100);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sapa-card__subbox span {
+  font-size: 10px;
+  color: var(--c-muted);
+}
+.sapa-card__subbox strong {
+  font-size: 12px;
+  color: var(--c-text);
+  word-break: break-word;
+}
+.sapa-card__btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--secondary-100);
+  color: var(--c-brand-dark);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+.sapa-card__btn:hover {
+  background: var(--secondary-200);
+}
+.sapa-social-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.sapa-social-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  background: var(--neutral-100);
+  color: var(--c-text);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.2s, color 0.2s;
+}
+.sapa-social-tile:hover {
+  background: var(--secondary-100);
+  color: var(--c-brand-dark);
+}
+.sapa-card__handle {
+  margin: 4px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--neutral-200);
+  font-size: 11px;
+  color: var(--c-muted);
+}
+.sapa-card__handle strong {
+  color: var(--c-text);
+}
+
+/* 4. Kantor Balai Desa, Jadwal & Peta */
+.kontak-lokasi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.kontak-lokasi__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-3);
+}
+.balai-info-card,
+.jadwal-card {
+  padding: 22px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--neutral-200);
+  box-shadow: var(--shadow-card);
+}
+.balai-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--secondary-100);
+  color: var(--c-brand-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 10px;
+}
+.balai-status-pill__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2f9e62;
+}
+.balai-info-card__title {
+  margin: 0 0 8px;
+  font-size: var(--fs-md);
+  font-weight: 800;
+  color: var(--c-text);
+}
+.balai-info-card__addr {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0 0 14px;
+  font-size: var(--fs-xs);
+  line-height: 1.55;
+  color: var(--c-muted);
+}
+.balai-info-card__addr svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--c-brand);
+}
+.balai-info-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jadwal-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.jadwal-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--c-text);
+}
+.jadwal-card__tz {
+  font-size: 11px;
+  color: var(--c-muted);
+}
+.jadwal-card__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.jadwal-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--neutral-100);
+}
+.jadwal-tile__day {
+  font-size: 11px;
+  color: var(--c-muted);
+}
+.jadwal-tile__time {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  color: var(--c-text);
+}
+.jadwal-tile__note {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--c-brand);
+}
+.kontak-map-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--neutral-200);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+.kontak-map-card iframe {
+  display: block;
+  width: 100%;
+  height: 360px;
+  border: 0;
+}
+.kontak-map-card__legend {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 14px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  font-size: 11px;
+  color: var(--c-muted);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+.kontak-map-card__legend strong {
+  color: var(--c-text);
+}
+
+/* 5. Banner Darurat Bawah */
+.kontak-darurat {
+  padding: 36px 24px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #1b4332 0%, #153527 100%);
+  color: #fff;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+.kontak-darurat__eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #9ce0b8;
+}
+.kontak-darurat__title {
+  margin: 0 0 8px;
+  color: #fff;
+}
+.kontak-darurat__desc {
+  max-width: 580px;
+  margin: 0 auto 20px;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+}
+.kontak-darurat__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.kontak-darurat__btn-call {
+  background: #2f9e62;
+  color: #fff;
+}
+.kontak-darurat__btn-call:hover {
+  background: #268451;
+}
+.kontak-darurat__btn-wa {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.kontak-darurat__btn-wa:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+@media (min-width: 768px) {
+  .kontak-hero {
+    padding: 36px 40px;
+  }
+  .kontak-top-grid,
+  .kontak-sapa__grid,
+  .jadwal-card__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .kontak-lokasi__top {
+    grid-template-columns: 1fr 1.25fr;
+  }
+}

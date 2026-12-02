@@ -21,21 +21,12 @@ function resolveImagePaths(value) {
   return value;
 }
 
-const memoryCache = new Map();
-const inFlightRequests = new Map();
-
 async function request(path, { signal } = {}) {
-  let res;
-  try {
-    res = await fetch(`${BASE_URL}${path}`, {
-      signal,
-      headers: { Accept: "application/json" },
-      credentials: "include", // Essential for HttpOnly Cookie authentication
-    });
-  } catch (err) {
-    if (err?.name === "AbortError") throw err;
-    throw new Error("Tidak dapat terhubung ke server. Periksa koneksi Anda.");
-  }
+  const res = await fetch(`${BASE_URL}${path}`, {
+    signal,
+    headers: { Accept: "application/json" },
+    credentials: "include", // Essential for HttpOnly Cookie authentication
+  });
   if (!res.ok) {
     const errorJson = await res.json().catch(() => ({}));
     throw new Error(errorJson.message || `Gagal memuat data (${res.status})`);
@@ -44,27 +35,7 @@ async function request(path, { signal } = {}) {
   return resolveImagePaths(json && json.data !== undefined ? json.data : json);
 }
 
-const get = (path, mockData, ttlMs = 60_000) => async (opts) => {
-  if (USE_MOCK) return delay(mockData);
-  const now = Date.now();
-  const cached = memoryCache.get(path);
-  if (cached && cached.expiresAt > now) {
-    return cached.data;
-  }
-  if (inFlightRequests.has(path)) {
-    return inFlightRequests.get(path);
-  }
-  const promise = request(path)
-    .then((data) => {
-      memoryCache.set(path, { data, expiresAt: Date.now() + ttlMs });
-      return data;
-    })
-    .finally(() => {
-      inFlightRequests.delete(path);
-    });
-  inFlightRequests.set(path, promise);
-  return promise;
-};
+const get = (path, mockData) => (opts) => (USE_MOCK ? delay(mockData) : request(path, opts));
 
 function getMockBeritaDetail(slug) {
   const all = mock.beritaPage.items;
@@ -128,7 +99,7 @@ export const api = {
   getBerita: get("/berita?limit=3", mock.berita),
   getBeritaPage: get("/berita/halaman", mock.beritaPage),
   getBeritaDetail: (slug, opts) => USE_MOCK ? delay(getMockBeritaDetail(slug)) : request(`/berita/${slug}`, opts),
-  getKontak: get("/kontak", mock.kontak, 5 * 60_000),
+  getKontak: get("/kontak", mock.kontak),
   getGaleriPage: get("/galeri/halaman", mock.galeriPage),
   getGaleriDetail: (slug, opts) => USE_MOCK ? delay(getMockGaleriDetail(slug)) : request(`/galeri/${slug}`, opts),
   getKontakPage: get("/kontak/halaman", mock.kontakPage),
@@ -166,26 +137,12 @@ export const api = {
         },
       };
     }
-    const attemptLogin = () =>
-      fetch(`${BASE_URL}/auth/login`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        credentials: "include", // Stores HttpOnly Cookie
-        body: JSON.stringify({ email, password }),
-      });
-
-    let res;
-    try {
-      res = await attemptLogin();
-    } catch {
-      // Retry once on transient network / cold-start socket error
-      await delay(null, 500);
-      try {
-        res = await attemptLogin();
-      } catch {
-        throw new Error("Tidak dapat terhubung ke server. Silakan coba lagi.");
-      }
-    }
+    const res = await fetch(`${BASE_URL}/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      credentials: "include", // Stores HttpOnly Cookie
+      body: JSON.stringify({ email, password }),
+    });
     const json = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(json.message || "Email atau kata sandi salah.");
     return json && json.data !== undefined ? json.data : json;

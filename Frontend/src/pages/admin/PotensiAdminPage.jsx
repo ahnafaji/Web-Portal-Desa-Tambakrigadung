@@ -25,9 +25,9 @@ const FILTER_TABS = [
 ];
 
 const KATEGORI_OPTIONS = [
-  { key: "wisata", label: "Wisata Alam & Budaya", defaultImage: "/images/potensi-wisata.jpg" },
+  { key: "wisata", label: "Wisata", defaultImage: "/images/potensi-wisata.jpg" },
   { key: "perikanan", label: "Perikanan & Budidaya", defaultImage: "/images/potensi-tambak.jpg" },
-  { key: "peternakan", label: "Peternakan Terintegrasi", defaultImage: "/images/potensi-domba.jpg" },
+  { key: "peternakan", label: "Peternakan", defaultImage: "/images/potensi-domba.jpg" },
 ];
 
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];

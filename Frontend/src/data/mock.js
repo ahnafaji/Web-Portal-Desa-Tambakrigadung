@@ -476,7 +476,7 @@ export const umkmPage = {
     judulAksen: "Desa Tambakrigadung",
     deskripsi:
       "Eksplorasi kurasi produk olahan tambak payau, kerajinan tangan canting sekar boyo, olahan rempah, hingga rekayasa alat pertanian garapan tangan terampil warga asli Kecamatan Tikung.",
-    summaryTitle: "Kekuatan Usaha Desa",
+    summaryTitle: "Data Usaha Desa",
     summaryBadge: "Terverifikasi BUMDes",
     totalUnit: "34",
     totalUnitLabel: "Unit Usaha Terdata",
@@ -926,7 +926,7 @@ export const potensiPage = {
     labelBidang: "Sektor Unggulan Utama",
   },
   kategori: [
-    { key: "wisata", label: "Wisata & Rekreasi" },
+    { key: "wisata", label: "Wisata" },
     { key: "perikanan", label: "Perikanan & Tambak" },
     { key: "peternakan", label: "Peternakan" },
   ],
@@ -934,7 +934,7 @@ export const potensiPage = {
     {
       id: 1,
       kategori: "wisata",
-      kategoriLabel: "Wisata Alam & Budaya",
+      kategoriLabel: "Wisata",
       ikon: "trees",
       lokasi: "Desa Tambakrigadung, Kec. Tikung, Kab. Lamongan",
       judul: "Wisata Boyo Sirno: Destinasi Rekreasi Desa Tambakrigadung",
@@ -980,7 +980,7 @@ export const potensiPage = {
     {
       id: 3,
       kategori: "peternakan",
-      kategoriLabel: "Peternakan Terintegrasi",
+      kategoriLabel: "Peternakan",
       ikon: "paw",
       lokasi: "Desa Tambakrigadung, Kec. Tikung, Kab. Lamongan",
       judul: "Peternakan Domba Kolektif BUMDes Tambakrigadung",

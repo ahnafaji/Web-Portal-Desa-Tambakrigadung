@@ -1,10 +1,10 @@
-import { Handshake, MessageCircle, Mail } from "lucide-react";
+import { MessageCircle, Mail } from "lucide-react";
 
 export default function PotensiCta({ cta }) {
   return (
     <section className="cta" aria-labelledby="judul-cta">
       <div className="cta__body">
-        <p className="pill pill--glass"><Handshake size={14} aria-hidden="true" /> {cta.badge}</p>
+        <p className="pill pill--glass">{cta.badge}</p>
         <h2 className="text-heading-md" id="judul-cta">{cta.judul}</h2>
         <p className="cta__text">{cta.deskripsi}</p>
         <div className="cta__actions">
