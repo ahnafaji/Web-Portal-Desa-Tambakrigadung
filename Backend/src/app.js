@@ -26,8 +26,10 @@ app.set("trust proxy", 1);
 app.use(helmet());
 
 // 3. Strict CORS Configuration (Only allow configured frontend origin with credentials)
+const normalizeOrigin = (url) => (url ? url.replace(/\/+$/, "") : "");
+
 const allowedOrigins = [
-  env.FRONTEND_URL,
+  normalizeOrigin(env.FRONTEND_URL),
   "http://localhost:5173",
   "http://127.0.0.1:5173",
   "http://localhost:3000",
@@ -38,7 +40,7 @@ app.use(
   cors({
     origin: (origin, callback) => {
       // Allow requests with no origin (like mobile apps, curl, server-to-server) or allowed whitelist
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
         callback(null, true);
       } else {
         callback(new Error("Akses ditolak oleh kebijakan keamanan CORS."));
