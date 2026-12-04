@@ -142,6 +142,58 @@
 .navbar__mobile-link.active .navbar__mobile-arrow {
   opacity: 1;
 }
+.navbar__mobile-account {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: grid;
+  gap: 5px;
+}
+.navbar__mobile-user {
+  padding: 4px 12px 6px;
+}
+.navbar__mobile-user strong {
+  display: block;
+  font-size: 13px;
+  color: #fff;
+}
+.navbar__mobile-user span {
+  display: block;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  word-break: break-all;
+}
+button.navbar__mobile-link {
+  width: 100%;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.navbar__mobile-link--danger {
+  color: #fecaca;
+}
+.navbar__mobile-link--danger:hover {
+  background: rgba(220, 38, 38, 0.22);
+}
+@media (max-width: 767px) {
+  .navbar__inner {
+    width: min(100% - 2 * var(--sp-2), 880px);
+    padding: 4px 10px;
+    gap: var(--sp-1);
+  }
+  .navbar__brand {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .navbar__brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .navbar__actions > .navbar-account,
+  .navbar__actions > a.navbar__account-btn {
+    display: none;
+  }
+}
 @media (min-width: 768px) {
   .navbar__links { display: flex; }
   .navbar__toggle, .navbar__mobile, .navbar-backdrop { display: none; }
@@ -307,14 +359,32 @@
 
 /* Footer */
 .footer { margin-top: var(--sp-5); padding: var(--sp-4) 0 var(--sp-3); background: var(--c-brand-dark); color: #fff; font-size: var(--fs-xs); line-height: var(--lh-xs); }
-.footer__grid { display: grid; gap: var(--sp-4); }
-.footer__brand { display: flex; gap: var(--sp-2); }
-.footer__logo { flex: none; width: 66px; height: 66px; object-fit: contain; border-radius: 50%; }
+.footer__grid { display: grid; gap: var(--sp-2); }
+.footer__brand { display: flex; gap: var(--sp-2); margin-bottom: var(--sp-1); }
+.footer__logo { flex: none; width: 56px; height: 56px; object-fit: contain; border-radius: 50%; }
 .footer h4 { margin-bottom: var(--sp-1); font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: 700; }
 .footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .footer a:hover { text-decoration: underline; }
 .footer__row { display: flex; align-items: center; gap: var(--sp-1); margin-bottom: 6px; }
-.footer__copy { margin-top: var(--sp-4); padding-top: var(--sp-2); border-top: 1px solid rgba(255,255,255,.3); text-align: center; }
-@media (min-width: 768px) { .footer__grid { grid-template-columns: 1.618fr 1fr 1fr 1fr; } }
+.footer__section { border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding-bottom: 4px; }
+.footer__toggle { width: 100%; min-height: 44px; padding: 6px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; background: transparent; color: #fff; font-size: var(--fs-sm, 14px); font-weight: 700; text-align: left; cursor: pointer; touch-action: manipulation; }
+.footer__toggle-title { display: inline-flex; align-items: center; gap: 10px; }
+.footer__chevron { flex: none; transition: transform 0.2s ease-out; }
+.footer__section.is-open .footer__chevron { transform: rotate(180deg); }
+.footer__panel { display: none; padding: 2px 0 10px 26px; }
+.footer__section.is-open .footer__panel { display: block; }
+.footer__bullets { list-style: disc !important; padding-left: 16px !important; gap: 6px !important; }
+.footer__copy { margin-top: var(--sp-3); padding-top: var(--sp-2); border-top: 1px solid rgba(255,255,255,.3); text-align: center; }
+@media (min-width: 768px) {
+  .footer__grid { grid-template-columns: 1.618fr 1fr 1fr 1fr; gap: var(--sp-4); }
+  .footer__brand { margin-bottom: 0; }
+  .footer__logo { width: 66px; height: 66px; }
+  .footer__section { border-bottom: 0; padding-bottom: 0; }
+  .footer__toggle { min-height: 0; padding: 0; margin-bottom: var(--sp-1); font-size: var(--fs-xs); line-height: var(--lh-xs); cursor: default; pointer-events: none; }
+  .footer__toggle-icon, .footer__chevron { display: none; }
+  .footer__panel { display: block; padding: 0; }
+  .footer__bullets { list-style: none !important; padding-left: 0 !important; gap: 4px !important; }
+  .footer__copy { margin-top: var(--sp-4); }
+}
 
 .coming-soon { min-height: 60vh; padding-top: calc(var(--nav-h) + var(--sp-5)); text-align: center; }

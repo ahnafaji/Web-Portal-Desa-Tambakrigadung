@@ -196,6 +196,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .admin-page-head {
@@ -1393,6 +1395,12 @@
 }
 
 @media (max-width: 768px) {
+  .admin-topbar {
+    padding: 0 var(--sp-2);
+  }
+  .admin-topbar-title {
+    display: none;
+  }
   .admin-sidebar {
     position: fixed;
     left: -270px;
@@ -2367,13 +2375,14 @@
 .dash-top-grid,
 .dash-bottom-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 .dash-col-stack {
   display: flex;
   flex-direction: column;
   gap: 16px;
+  min-width: 0;
 }
 
 .dash-white-card {
@@ -2381,6 +2390,8 @@
   flex-direction: column;
   gap: 12px;
   padding: 18px;
+  min-width: 0;
+  max-width: 100%;
   border-radius: 16px;
   background: #fff;
   border: 1px solid #e7ece8;
@@ -2669,10 +2680,14 @@
   color: var(--c-brand);
 }
 .dash-table-wrap {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 .dash-table {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
   font-size: 12px;
 }
@@ -2801,9 +2816,9 @@
 
 @media (min-width: 960px) {
   .dash-top-grid {
-    grid-template-columns: 1fr 1.25fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
   }
   .dash-bottom-grid {
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   }
 }

@@ -518,11 +518,63 @@
 }
 
 @media (max-width: 640px) {
-  .sp-aparatur-panel {
-    padding: var(--sp-3);
+  .sp-container {
+    padding: 0 var(--sp-2);
+    gap: var(--sp-3);
+  }
+  .sp-sotk-box {
+    padding: 14px;
+  }
+  .sp-sotk-head h3 {
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .sp-btn-zoom {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .sp-sotk-fallback {
+    padding: 14px 8px;
+  }
+  .sp-node {
+    min-width: 0;
+    width: 100%;
+    padding: 8px 6px;
+  }
+  .sp-node.is-head,
+  .sp-node.is-sekdes {
+    width: auto;
+    max-width: 100%;
+    min-width: 150px;
+    padding: 8px 14px;
+  }
+  .sp-node span {
+    font-size: 9px;
+    line-height: 1.2;
+  }
+  .sp-node strong {
+    display: block;
+    font-size: 11px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .sp-line-v {
+    height: 14px;
   }
   .sp-sotk-branches {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 10px;
+  }
+  .sp-aparatur-panel {
+    padding: var(--sp-3);
+  }
+  .sp-title {
+    font-size: 20px;
+    line-height: 1.25;
+  }
+  .sp-cards-track .sp-person-card {
+    flex: 0 0 180px;
   }
   .sp-cards-grid {
     grid-template-columns: 1fr;

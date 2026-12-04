@@ -178,6 +178,57 @@ export default function Navbar() {
                 );
               })}
             </div>
+
+            <div className="navbar__mobile-account">
+              {isAuthenticated ? (
+                <>
+                  <div className="navbar__mobile-user">
+                    <strong>{user?.nama || "Operator Desa"}</strong>
+                    <span>{user?.email || "admin@tambakrigadung.desa.id"}</span>
+                  </div>
+                  <Link
+                    to="/admin/dashboard"
+                    style={{ "--i": MENU_ITEMS.length }}
+                    className="navbar__mobile-link"
+                    onClick={() => setOpen(false)}
+                    tabIndex={open ? 0 : -1}
+                  >
+                    <span className="navbar__mobile-icon">
+                      <LayoutDashboard size={16} aria-hidden="true" />
+                    </span>
+                    <span className="navbar__mobile-label">Dashboard Admin</span>
+                    <ChevronRight size={15} className="navbar__mobile-arrow" aria-hidden="true" />
+                  </Link>
+                  <button
+                    type="button"
+                    style={{ "--i": MENU_ITEMS.length + 1 }}
+                    className="navbar__mobile-link navbar__mobile-link--danger"
+                    onClick={handleLogout}
+                    tabIndex={open ? 0 : -1}
+                  >
+                    <span className="navbar__mobile-icon">
+                      <LogOut size={16} aria-hidden="true" />
+                    </span>
+                    <span className="navbar__mobile-label">Keluar Sesi</span>
+                    <ChevronRight size={15} className="navbar__mobile-arrow" aria-hidden="true" />
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to="/admin/login"
+                  style={{ "--i": MENU_ITEMS.length }}
+                  className="navbar__mobile-link"
+                  onClick={() => setOpen(false)}
+                  tabIndex={open ? 0 : -1}
+                >
+                  <span className="navbar__mobile-icon">
+                    <User size={16} aria-hidden="true" />
+                  </span>
+                  <span className="navbar__mobile-label">Login Admin Desa</span>
+                  <ChevronRight size={15} className="navbar__mobile-arrow" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
           </nav>
         </div>
       </header>
