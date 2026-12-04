@@ -38,6 +38,28 @@ export const authenticate = async (req, res, next) => {
   }
 };
 
+export const optionalAuthenticate = async (req, res, next) => {
+  try {
+    let token = req.cookies?.accessToken;
+    if (!token && req.headers.authorization?.startsWith("Bearer ")) {
+      token = req.headers.authorization.split(" ")[1];
+    }
+    if (!token) return next();
+
+    const decoded = verifyAccessToken(token);
+    const admin = await prisma.admin.findUnique({
+      where: { id: decoded.id },
+      select: { id: true, email: true, username: true, nama: true, role: true, isActive: true },
+    });
+    if (admin && admin.isActive) {
+      req.user = admin;
+    }
+  } catch {
+    // Ignore invalid/expired token for optional public endpoints
+  }
+  next();
+};
+
 export const authorize = (...roles) => {
   return (req, res, next) => {
     if (!req.user || !roles.includes(req.user.role)) {

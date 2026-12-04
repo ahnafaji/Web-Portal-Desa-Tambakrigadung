@@ -1,27 +1,16 @@
 const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 
-const getToken = () => {
-  const directToken = localStorage.getItem('token') || localStorage.getItem('admin_token') || '';
-  if (directToken) return directToken;
+let memoryToken = '';
 
-  try {
-    const authData =
-      localStorage.getItem('tambakrigadung_admin_auth') ||
-      sessionStorage.getItem('tambakrigadung_admin_auth');
-    if (authData) {
-      const parsed = JSON.parse(authData);
-      return parsed?.token || '';
-    }
-  } catch {
-    return '';
-  }
-  return '';
+export const setMemoryToken = (token = '') => {
+  memoryToken = typeof token === 'string' ? token : '';
 };
+
+export const getMemoryToken = () => memoryToken;
 
 async function request(endpoint, { method = 'GET', body, isFormData = false } = {}) {
   const headers = {};
-  const token = getToken();
-  if (token) headers.Authorization = `Bearer ${token}`;
+  if (memoryToken) headers.Authorization = `Bearer ${memoryToken}`;
   if (!isFormData && body) headers['Content-Type'] = 'application/json';
 
   const response = await fetch(`${BASE_URL}${endpoint}`, {
@@ -34,6 +23,9 @@ async function request(endpoint, { method = 'GET', body, isFormData = false } = 
 
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
+    if (response.status === 401) {
+      window.dispatchEvent(new CustomEvent('auth:unauthorized'));
+    }
     throw new Error(payload.message || `Gagal memproses permintaan (${response.status})`);
   }
   return payload.data !== undefined ? payload.data : payload;

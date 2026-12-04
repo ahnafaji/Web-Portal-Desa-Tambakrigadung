@@ -9,7 +9,4 @@ const prismaClientSingleton = () => {
 
 const globalForPrisma = globalThis;
 export const prisma = globalForPrisma.prisma ?? prismaClientSingleton();
-
-if (env.NODE_ENV !== "production") {
-  globalForPrisma.prisma = prisma;
-}
+globalForPrisma.prisma = prisma;

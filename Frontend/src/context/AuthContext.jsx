@@ -1,41 +1,86 @@
-import { createContext, useContext, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { api } from "../services/api.js";
+import { getMemoryToken, setMemoryToken } from "../services/adminApi.js";
 
-const STORAGE_KEY = "tambakrigadung_admin_auth";
+const LEGACY_KEYS = ["tambakrigadung_admin_auth", "token", "admin_token"];
 
 const AuthContext = createContext(null);
 
-function readStoredUser() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
+function clearLegacyStorage() {
+  for (const key of LEGACY_KEYS) {
+    try {
+      localStorage.removeItem(key);
+      sessionStorage.removeItem(key);
+    } catch {
+      // ignore storage errors
+    }
   }
 }
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(readStoredUser);
+  const [user, setUser] = useState(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
 
-  const login = (userData, remember = true) => {
-    setUser(userData);
-    const serialized = JSON.stringify(userData);
-    if (remember) {
-      localStorage.setItem(STORAGE_KEY, serialized);
-      sessionStorage.removeItem(STORAGE_KEY);
-    } else {
-      sessionStorage.setItem(STORAGE_KEY, serialized);
-      localStorage.removeItem(STORAGE_KEY);
-    }
-  };
+  useEffect(() => {
+    let active = true;
+    clearLegacyStorage();
 
-  const logout = () => {
+    api
+      .getMe(getMemoryToken())
+      .then((res) => {
+        if (!active) return;
+        setUser(res?.user || null);
+      })
+      .catch(() => {
+        if (!active) return;
+        setMemoryToken("");
+        setUser(null);
+      })
+      .finally(() => {
+        if (active) setCheckingAuth(false);
+      });
+
+    const handleUnauthorized = () => {
+      setMemoryToken("");
+      setUser(null);
+    };
+    window.addEventListener("auth:unauthorized", handleUnauthorized);
+
+    return () => {
+      active = false;
+      window.removeEventListener("auth:unauthorized", handleUnauthorized);
+    };
+  }, []);
+
+  const login = useCallback((userData, token = "") => {
+    clearLegacyStorage();
+    setMemoryToken(token);
+    setUser(userData || null);
+    setCheckingAuth(false);
+  }, []);
+
+  const logout = useCallback(async () => {
+    const activeToken = getMemoryToken();
+    setMemoryToken("");
     setUser(null);
-    localStorage.removeItem(STORAGE_KEY);
-    sessionStorage.removeItem(STORAGE_KEY);
-  };
+    clearLegacyStorage();
+    try {
+      await api.logoutAdmin(activeToken);
+    } catch {
+      // Ignore network errors during logout cleanup
+    }
+  }, []);
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated: Boolean(user), login, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        isAuthenticated: Boolean(user),
+        checkingAuth,
+        login,
+        logout,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

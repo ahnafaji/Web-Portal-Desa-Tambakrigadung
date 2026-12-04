@@ -2,6 +2,8 @@ import { Router } from "express";
 import * as commonController from "../controllers/commonController.js";
 import { authenticate, authorize } from "../middlewares/auth.js";
 import { uploadImagesOnly } from "../middlewares/uploadValidator.js";
+import { validate } from "../middlewares/validate.js";
+import { kontakUpdateSchema } from "../validations/schemas.js";
 
 const router = Router();
 // Rute publik & admin: slider, statistik, profil, perangkat desa, potensi, dan kontak
@@ -30,7 +32,7 @@ router.put("/potensi/:id", ...adminGuard, uploadImagesOnly.single("image"), comm
 router.delete("/potensi/:id", ...adminGuard, commonController.deletePotensi);
 
 router.get("/kontak", commonController.getKontak);
-router.put("/kontak", ...adminGuard, commonController.updateKontak);
+router.put("/kontak", ...adminGuard, validate(kontakUpdateSchema), commonController.updateKontak);
 router.get("/kontak/halaman", commonController.getKontakPage);
 
 export default router;  

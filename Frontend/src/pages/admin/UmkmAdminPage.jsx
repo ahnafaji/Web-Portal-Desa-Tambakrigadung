@@ -20,7 +20,7 @@ import {
 import { adminApi } from "../../services/adminApi";
 import { useAdminToast } from "../../context/AdminToastContext";
 import AdminConfirmModal from "../../components/admin/AdminConfirmModal";
-import { normalizeWaNumber } from "../../data/kontakConfig";
+import { normalizeWaNumber, normalizeSafeUrl } from "../../data/kontakConfig";
 import "../../styles/admin.css";
 
 const STATUS_BADGE = {
@@ -553,9 +553,9 @@ export default function UmkmAdminPage() {
                         <strong style={{ display: "block" }}>
                           {selectedItem.alamat || selectedItem.dusun}
                         </strong>
-                        {selectedItem.mapsUrl && (
+                        {normalizeSafeUrl(selectedItem.mapsUrl) && (
                           <a
-                            href={selectedItem.mapsUrl}
+                            href={normalizeSafeUrl(selectedItem.mapsUrl)}
                             target="_blank"
                             rel="noopener noreferrer"
                             style={{ fontSize: 12, color: "#2f704b", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: 4, marginTop: 3 }}

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MapPin, Navigation, Copy, Check, Share2, ArrowUpRight, Headset, Phone } from "lucide-react";
 import { getIcon } from "../../utils/icons.js";
+import { normalizeSafeUrl, normalizeTelHref } from "../../data/kontakConfig.js";
 
 export default function KontakSidebar({ sidebar }) {
   const [copiedCoord, setCopiedCoord] = useState(false);
@@ -31,21 +32,23 @@ export default function KontakSidebar({ sidebar }) {
         <div className="sidebar-map">
           <iframe
             title="Peta Lokasi Balai Desa Tambakrigadung"
-            src={lokasi.mapEmbedUrl}
+            src={normalizeSafeUrl(lokasi.mapEmbedUrl) || "https://www.google.com/maps?q=Tambakrigadung,+Tikung,+Lamongan+Regency,+East+Java&output=embed"}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
 
         <div className="sidebar-map-actions">
-          <a
-            href={lokasi.mapsHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-pill btn-pill--primary btn-pill--xs sidebar-map-actions__main"
-          >
-            <Navigation size={13} aria-hidden="true" /> Buka Google Maps
-          </a>
+          {normalizeSafeUrl(lokasi.mapsHref) && (
+            <a
+              href={normalizeSafeUrl(lokasi.mapsHref)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-pill btn-pill--primary btn-pill--xs sidebar-map-actions__main"
+            >
+              <Navigation size={13} aria-hidden="true" /> Buka Google Maps
+            </a>
+          )}
           <button
             type="button"
             onClick={handleCopyCoord}
@@ -67,10 +70,12 @@ export default function KontakSidebar({ sidebar }) {
         <div className="sosmed-list">
           {sosmed.items.map((item) => {
             const Icon = getIcon(item.ikon);
+            const safeHref = normalizeSafeUrl(item.href);
+            if (!safeHref) return null;
             return (
               <a
                 key={item.nama}
-                href={item.href}
+                href={safeHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="sosmed-tile"
@@ -100,9 +105,14 @@ export default function KontakSidebar({ sidebar }) {
           <span>
             <Phone size={13} aria-hidden="true" /> {bantuanLangsung.telepon}
           </span>
-          <a href={bantuanLangsung.href} className="btn-pill btn-pill--primary btn-pill--xs">
-            Panggil
-          </a>
+          {normalizeTelHref(bantuanLangsung.href || bantuanLangsung.telepon) && (
+            <a
+              href={normalizeTelHref(bantuanLangsung.href || bantuanLangsung.telepon)}
+              className="btn-pill btn-pill--primary btn-pill--xs"
+            >
+              Panggil
+            </a>
+          )}
         </div>
       </div>
     </aside>

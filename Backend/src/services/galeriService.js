@@ -53,7 +53,7 @@ const formatGaleri = (g) => {
 };
 
 export const getGaleriList = async (query = {}) => {
-  const { kategori, search } = query;
+  const { kategori, search, limit } = query;
   const where = {};
 
   if (search) {
@@ -63,8 +63,12 @@ export const getGaleriList = async (query = {}) => {
     ];
   }
 
+  const parsedLimit = parseInt(limit, 10);
+  const take = Number.isInteger(parsedLimit) && parsedLimit > 0 ? Math.min(parsedLimit, 50) : 50;
+
   const items = await prisma.galeri.findMany({
     where,
+    take,
     include: { fotos: { orderBy: { urutan: "asc" } } },
     orderBy: { tanggal: "desc" },
   });
@@ -80,6 +84,7 @@ export const getGaleriList = async (query = {}) => {
 
 export const getGaleriPage = async () => {
   const items = await prisma.galeri.findMany({
+    take: 50,
     include: {
       fotos: { orderBy: { urutan: "asc" } },
     },
@@ -131,6 +136,7 @@ export const getGaleriDetail = async (identifier) => {
   const formatted = formatGaleri(item);
   const allOther = await prisma.galeri.findMany({
     where: { id: { not: item.id } },
+    take: 12,
     include: { fotos: { orderBy: { urutan: "asc" } } },
     orderBy: { tanggal: "desc" },
   });

@@ -8,6 +8,7 @@ import { api } from "../services/api.js";
 import useFetch from "../hooks/useFetch.js";
 import AsyncBlock from "../components/common/AsyncBlock.jsx";
 import SmartImage from "../components/common/SmartImage.jsx";
+import { normalizeSafeUrl } from "../data/kontakConfig.js";
 import UmkmCta from "../components/umkm/UmkmCta.jsx";
 
 export default function UmkmDetailPage() {
@@ -170,14 +171,16 @@ export default function UmkmDetailPage() {
                       >
                         <MessageCircle size={16} aria-hidden="true" /> Pesan via WhatsApp
                       </a>
-                      <a
-                        href={item.mapsHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-pill btn-pill--soft"
-                      >
-                        <Navigation size={15} aria-hidden="true" /> Rute Lokasi
-                      </a>
+                      {normalizeSafeUrl(item.mapsHref) && (
+                        <a
+                          href={normalizeSafeUrl(item.mapsHref)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-pill btn-pill--soft"
+                        >
+                          <Navigation size={15} aria-hidden="true" /> Rute Lokasi
+                        </a>
+                      )}
                       <button
                         type="button"
                         onClick={handleShare}
@@ -258,7 +261,7 @@ export default function UmkmDetailPage() {
                     <div className="umkm-map-frame">
                       <iframe
                         title={`Peta lokasi ${item.nama}`}
-                        src={item.mapEmbedUrl || "https://www.google.com/maps?q=Tambakrigadung,+Tikung,+Lamongan+Regency,+East+Java&output=embed"}
+                        src={normalizeSafeUrl(item.mapEmbedUrl) || "https://www.google.com/maps?q=Tambakrigadung,+Tikung,+Lamongan+Regency,+East+Java&output=embed"}
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"
                       />
@@ -284,9 +287,9 @@ export default function UmkmDetailPage() {
                         </ul>
                       )}
 
-                      {item.mapsHref && (
+                      {normalizeSafeUrl(item.mapsHref) && (
                         <a
-                          href={item.mapsHref}
+                          href={normalizeSafeUrl(item.mapsHref)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="btn-pill btn-pill--soft umkm-direction-card__btn"

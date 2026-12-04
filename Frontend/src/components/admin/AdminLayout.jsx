@@ -102,12 +102,10 @@ export default function AdminLayout() {
           ? 'Kelola Berita & Artikel'
           : 'Panel Kendali Desa');
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
     if (typeof auth?.logout === 'function') {
-      auth.logout();
+      await auth.logout();
     }
-    localStorage.removeItem('token');
-    localStorage.removeItem('admin_token');
     navigate('/admin/login', { replace: true });
   };
 

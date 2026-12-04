@@ -126,3 +126,131 @@ export const beritaCreateSchema = z.object({
     tags: z.array(z.string()).default([]),
   }),
 });
+
+const safeHttpUrl = z
+  .string()
+  .trim()
+  .refine((val) => !val || /^https?:\/\//i.test(val), {
+    message: "URL harus menggunakan protokol http:// atau https://.",
+  });
+
+export const beritaAdminMutationSchema = z.object({
+  body: z.object({
+    slug: z.string().trim().min(3).optional(),
+    judul: z.string({ required_error: "Judul berita wajib diisi." }).trim().min(3, "Judul berita minimal 3 karakter."),
+    kategori: z.string().trim().optional(),
+    kategoriKey: z.string().trim().optional(),
+    subLabel: z.string().trim().optional(),
+    featured: z.union([z.boolean(), z.enum(["true", "false"])]).optional(),
+    penulis: z.string().trim().optional(),
+    waktuBaca: z.string().trim().optional(),
+    image: safeHttpUrl.optional(),
+    gambar: safeHttpUrl.optional(),
+    caption: z.string().trim().optional(),
+    ringkasan: z.string().trim().optional(),
+    isi: z.string().trim().optional(),
+    dateline: z.string().trim().optional(),
+    konten: z.array(z.any()).optional(),
+    tags: z.union([z.array(z.string()), z.string()]).optional(),
+    status: z.string().trim().optional(),
+    isPublished: z.union([z.boolean(), z.enum(["true", "false"])]).optional(),
+    removeCover: z.union([z.boolean(), z.enum(["true", "false"])]).optional(),
+  }),
+});
+
+export const beritaAdminUpdateSchema = z.object({
+  body: beritaAdminMutationSchema.shape.body.partial(),
+});
+
+export const galeriAdminMutationSchema = z.object({
+  body: z.object({
+    judul: z.string({ required_error: "Judul album galeri wajib diisi." }).trim().min(3, "Judul galeri minimal 3 karakter."),
+    judulLengkap: z.string().trim().optional(),
+    kategori: z.string().trim().optional(),
+    tanggal: z.string().trim().optional(),
+    lokasi: z.string().trim().optional(),
+    dokumentator: z.string().trim().optional(),
+    cover: safeHttpUrl.optional(),
+    keterangan: z.string().trim().optional(),
+    deskripsi: z.string().trim().optional(),
+  }),
+});
+
+export const galeriAdminUpdateSchema = z.object({
+  body: galeriAdminMutationSchema.shape.body.partial(),
+});
+
+const kontakConfigBodySchema = z.object({
+  hero: z.record(z.string(), z.any()).optional(),
+  ringkasan: z
+    .array(
+      z.object({
+        key: z.string().trim().min(1),
+        eyebrow: z.string().trim().optional(),
+        judul: z.string().trim().optional(),
+        nilai: z.string().trim().optional(),
+        deskripsi: z.string().trim().optional(),
+      })
+    )
+    .optional(),
+  sapa: z
+    .object({
+      eyebrow: z.string().trim().optional(),
+      judul: z.string().trim().optional(),
+      deskripsi: z.string().trim().optional(),
+      teleponCard: z.record(z.string(), z.string()).optional(),
+      emailCard: z.record(z.string(), z.string()).optional(),
+      sosmedCard: z
+        .object({
+          handle: z.string().trim().optional(),
+          instagram: safeHttpUrl.optional(),
+          facebook: safeHttpUrl.optional(),
+          youtube: safeHttpUrl.optional(),
+          tiktok: safeHttpUrl.optional(),
+        })
+        .passthrough()
+        .optional(),
+    })
+    .optional(),
+  balai: z
+    .object({
+      statusBadge: z.string().trim().optional(),
+      judul: z.string().trim().optional(),
+      alamatJalan: z.string().trim().optional(),
+      wilayah: z.string().trim().optional(),
+      alamat: z.string().trim().optional(),
+      teleponPiket: z.string().trim().optional(),
+      mapsHref: safeHttpUrl.optional(),
+      mapEmbedUrl: safeHttpUrl.optional(),
+      jadwal: z
+        .array(
+          z.object({
+            hari: z.string().trim().optional(),
+            jam: z.string().trim().optional(),
+            keterangan: z.string().trim().optional(),
+          })
+        )
+        .optional(),
+    })
+    .optional(),
+  darurat: z
+    .object({
+      eyebrow: z.string().trim().optional(),
+      judul: z.string().trim().optional(),
+      deskripsi: z.string().trim().optional(),
+      teleponSiaga: z.string().trim().optional(),
+      waSiaga: z.string().trim().optional(),
+    })
+    .optional(),
+  umkmWhatsappAdmin: z.string().trim().optional(),
+});
+
+export const kontakUpdateSchema = z.object({
+  body: kontakConfigBodySchema
+    .extend({
+      kontakConfig: kontakConfigBodySchema.optional(),
+    })
+    .refine((b) => Object.keys(b).length > 0, {
+      message: "Data konfigurasi kontak tidak boleh kosong.",
+    }),
+});

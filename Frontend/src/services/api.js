@@ -1,6 +1,6 @@
 import * as mock from "../data/mock.js";
 
-const USE_MOCK = import.meta.env.VITE_USE_MOCK === "false";
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const APP_BASE_URL = import.meta.env.BASE_URL;
 
@@ -124,7 +124,7 @@ export const api = {
     return json && json.data !== undefined ? json.data : json;
   },
   loginAdmin: async ({ email, password }) => {
-    if (USE_MOCK) {
+    if (import.meta.env.DEV && USE_MOCK) {
       await delay(null, 550);
       if (!email.trim() || !password.trim()) {
         throw new Error("Email/username dan kata sandi wajib diisi.");
@@ -148,14 +148,28 @@ export const api = {
     if (!res.ok) throw new Error(json.message || "Email atau kata sandi salah.");
     return json && json.data !== undefined ? json.data : json;
   },
-  getMe: async () => {
-    return request("/auth/me");
+  getMe: async (token) => {
+    const headers = { Accept: "application/json" };
+    if (token) headers.Authorization = `Bearer ${token}`;
+    const res = await fetch(`${BASE_URL}/auth/me`, {
+      cache: "no-store",
+      headers,
+      credentials: "include",
+    });
+    if (!res.ok) {
+      const errorJson = await res.json().catch(() => ({}));
+      throw new Error(errorJson.message || `Sesi tidak valid (${res.status})`);
+    }
+    const json = await res.json();
+    return json && json.data !== undefined ? json.data : json;
   },
-  logoutAdmin: async () => {
-    if (USE_MOCK) return;
+  logoutAdmin: async (token) => {
+    if (import.meta.env.DEV && USE_MOCK) return;
+    const headers = { Accept: "application/json" };
+    if (token) headers.Authorization = `Bearer ${token}`;
     await fetch(`${BASE_URL}/auth/logout`, {
       method: "POST",
-      headers: { Accept: "application/json" },
+      headers,
       credentials: "include",
     });
   },

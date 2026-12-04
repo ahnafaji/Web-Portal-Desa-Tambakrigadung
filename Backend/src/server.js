@@ -2,12 +2,6 @@ import app from "./app.js";
 import { env } from "./config/env.js";
 import { prisma } from "./config/prisma.js";
 
-// Warm up Prisma connection pool on boot to avoid cold-start delay on first login
-prisma.$connect().catch((err) => {
-  // eslint-disable-next-line no-console
-  console.warn("⚠️ Initial Prisma warm-up warning:", err.message);
-});
-
 if (!process.env.VERCEL && env.NODE_ENV !== "production") {
   const server = app.listen(env.PORT, () => {
     // eslint-disable-next-line no-console

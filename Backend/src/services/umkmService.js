@@ -179,10 +179,12 @@ export const getUmkmList = async ({ limit, kategori, status, q }) => {
     ];
   }
 
-  const take = limit ? parseInt(limit, 10) : undefined;
+  const parsedLimit = parseInt(limit, 10);
+  const take = Number.isInteger(parsedLimit) && parsedLimit > 0 ? Math.min(parsedLimit, 50) : 50;
 
   const items = await prisma.umkm.findMany({
     where,
+    take,
     include: { menus: { orderBy: { urutan: "asc" } } },
     orderBy: { createdAt: "desc" },
   });
@@ -193,7 +195,7 @@ export const getUmkmList = async ({ limit, kategori, status, q }) => {
     formatted = formatted.filter((item) => item.kategori === targetKey);
   }
 
-  return take ? formatted.slice(0, take) : formatted;
+  return formatted;
 };
 
 /**
@@ -234,6 +236,7 @@ export const getUmkmPage = async () => {
   const [rawItems, profil] = await Promise.all([
     prisma.umkm.findMany({
       where: { status: "APPROVED" },
+      take: 50,
       include: { menus: { orderBy: { urutan: "asc" } } },
       orderBy: { tanggal: "desc" },
     }),
@@ -386,7 +389,7 @@ export const updateAdminKontak = async (rawPhone) => {
   return { whatsappAdmin: digits };
 };
 
-export const getUmkmDetail = async (identifier) => {
+export const getUmkmDetail = async (identifier, isAdmin = false) => {
   const item = await prisma.umkm.findFirst({
     where: {
       OR: [{ id: identifier }, { slug: identifier }],
@@ -394,7 +397,7 @@ export const getUmkmDetail = async (identifier) => {
     include: { menus: { orderBy: { urutan: "asc" } } },
   });
 
-  if (!item) {
+  if (!item || (!isAdmin && item.status !== "APPROVED")) {
     throw new AppError("Profil usaha UMKM tidak ditemukan.", 404);
   }
 
@@ -404,6 +407,7 @@ export const getUmkmDetail = async (identifier) => {
       status: "APPROVED",
       id: { not: item.id },
     },
+    take: 12,
     orderBy: { tanggal: "desc" },
   });
 

@@ -4,7 +4,7 @@ import { logAudit } from "../middlewares/auditLogger.js";
 
 export const getUmkmList = async (req, res, next) => {
   try {
-    if (req.user || req.query.status || req.query.admin === "true") {
+    if (req.user) {
       const data = await umkmService.getAdminUmkmList(req.query);
       return sendResponse(res, 200, "Katalog UMKM berhasil dimuat.", data);
     }
@@ -35,7 +35,7 @@ export const updateAdminKontak = async (req, res, next) => {
 
 export const getUmkmDetail = async (req, res, next) => {
   try {
-    const data = await umkmService.getUmkmDetail(req.params.slug || req.params.id);
+    const data = await umkmService.getUmkmDetail(req.params.slug || req.params.id, Boolean(req.user));
     return sendResponse(res, 200, "Detail profil UMKM berhasil dimuat.", data);
   } catch (err) {
     next(err);

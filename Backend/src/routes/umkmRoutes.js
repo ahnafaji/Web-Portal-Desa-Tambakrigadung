@@ -2,13 +2,13 @@ import { Router } from "express";
 import * as umkmController from "../controllers/umkmController.js";
 import { uploadImagesOnly } from "../middlewares/uploadValidator.js";
 import { publicUploadLimiter } from "../middlewares/rateLimiter.js";
-import { authenticate, authorize } from "../middlewares/auth.js";
+import { authenticate, authorize, optionalAuthenticate } from "../middlewares/auth.js";
 import { validate } from "../middlewares/validate.js";
 import { umkmPublicDaftarSchema } from "../validations/schemas.js";
 
 const router = Router();
 
-router.get("/", umkmController.getUmkmList);
+router.get("/", optionalAuthenticate, umkmController.getUmkmList);
 router.get("/halaman", umkmController.getUmkmPage);
 router.put(
   "/admin-kontak",
@@ -16,7 +16,7 @@ router.put(
   authorize("SUPER_ADMIN", "OPERATOR_DESA"),
   umkmController.updateAdminKontak
 );
-router.get("/:slug", umkmController.getUmkmDetail);
+router.get("/:slug", optionalAuthenticate, umkmController.getUmkmDetail);
 
 // Public Registration
 router.post(

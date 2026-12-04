@@ -4,7 +4,7 @@ import { logAudit } from "../middlewares/auditLogger.js";
 
 export const getBeritaList = async (req, res, next) => {
   try {
-    const data = await beritaService.getBeritaList(req.query);
+    const data = await beritaService.getBeritaList(req.query, Boolean(req.user));
     return sendResponse(res, 200, "Data berita berhasil dimuat.", data);
   } catch (err) {
     next(err);
@@ -22,7 +22,7 @@ export const getBeritaPage = async (req, res, next) => {
 
 export const getBeritaDetail = async (req, res, next) => {
   try {
-    const data = await beritaService.getBeritaDetail(req.params.slug || req.params.id);
+    const data = await beritaService.getBeritaDetail(req.params.slug || req.params.id, Boolean(req.user));
     return sendResponse(res, 200, "Detail artikel berita berhasil dimuat.", data);
   } catch (err) {
     next(err);

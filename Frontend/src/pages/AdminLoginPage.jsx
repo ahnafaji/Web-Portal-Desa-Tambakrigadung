@@ -16,7 +16,7 @@ export default function AdminLoginPage() {
   const navigate = useNavigate();
   const { login } = useAuth();
 
-  const [email, setEmail] = useState("admin@tambakrigadung.desa.id");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(true);
@@ -36,14 +36,7 @@ export default function AdminLoginPage() {
     try {
       setLoading(true);
       const res = await api.loginAdmin({ email, password });
-      
-      // Simpan token ke localStorage langsung agar adminApi.js selalu dapat membaca token
-      if (res.token) {
-        localStorage.setItem("token", res.token);
-        localStorage.setItem("admin_token", res.token);
-      }
-
-      login({ ...res.user, token: res.token }, remember);
+      login(res.user, res.token || "");
       navigate("/admin/dashboard");
     } catch (err) {
       setErrorMsg(err.message || "Gagal masuk ke dashboard. Periksa kembali kredensial Anda.");

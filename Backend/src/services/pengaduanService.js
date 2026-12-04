@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { prisma } from "../config/prisma.js";
 import { AppError } from "../utils/AppError.js";
 import { uploadToSupabase } from "./storageService.js";
@@ -89,8 +90,7 @@ export const createPengaduan = async (data, file) => {
     lampiranUrl = await uploadToSupabase(file, "pengaduan");
   }
 
-  const randomNum = Math.floor(1000 + Math.random() * 9000);
-  const tiket = `ADU-${new Date().getFullYear()}-${randomNum}`;
+  const tiket = `ADU-${new Date().getFullYear()}-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
 
   const cleanWa = (data.whatsapp || "").replace(/\D/g, "");
   const normalizedWa = cleanWa.startsWith("0") ? `62${cleanWa.slice(1)}` : cleanWa.startsWith("62") ? cleanWa : `62${cleanWa}`;
@@ -124,6 +124,20 @@ export const createPengaduan = async (data, file) => {
   };
 };
 
+const maskName = (name = "") =>
+  String(name)
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => (w.length <= 1 ? "*" : `${w[0]}${"*".repeat(Math.min(w.length - 1, 4))}`))
+    .join(" ");
+
+const maskPhone = (phone = "") => {
+  const s = String(phone || "").trim();
+  if (s.length <= 6) return "*".repeat(s.length);
+  return `${s.slice(0, 4)}${"*".repeat(s.length - 8 > 0 ? s.length - 8 : 4)}${s.slice(-4)}`;
+};
+
 export const trackPengaduan = async (tiket) => {
   const aduan = await prisma.pengaduan.findUnique({
     where: { tiket },
@@ -133,7 +147,14 @@ export const trackPengaduan = async (tiket) => {
     throw new AppError("Nomor tiket pengaduan tidak ditemukan dalam sistem.", 404);
   }
 
-  return formatPengaduan(aduan);
+  const formatted = formatPengaduan(aduan);
+  const maskedWa = maskPhone(formatted.whatsapp);
+  return {
+    ...formatted,
+    pelapor: maskName(formatted.pelapor),
+    telepon: maskedWa,
+    whatsapp: maskedWa,
+  };
 };
 
 export const updateStatusPengaduan = async (identifier, { status, tanggapan, ditanganiOleh }) => {

@@ -10,6 +10,9 @@ async function main() {
   console.log("🌱 Starting Database Seeding for Portal Desa Tambakrigadung...");
 
   // 1. Initial Super Admin Account
+  if (process.env.NODE_ENV === "production" && !process.env.SUPER_ADMIN_PASSWORD) {
+    throw new Error("SUPER_ADMIN_PASSWORD wajib diset di environment variables saat NODE_ENV=production.");
+  }
   const adminEmail = process.env.SUPER_ADMIN_EMAIL || "admin@tambakrigadung.desa.id";
   const adminUsername = process.env.SUPER_ADMIN_USERNAME || "admin";
   const rawPassword = process.env.SUPER_ADMIN_PASSWORD || "AdminTambakrigadung2026!#";

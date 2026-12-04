@@ -57,11 +57,13 @@ const formatBerita = (b) => {
   };
 };
 
-export const getBeritaList = async (query = {}) => {
+export const getBeritaList = async (query = {}, isAdmin = false) => {
   const { limit, kategori, q, status } = query;
   const where = {};
 
-  if (status && status !== "Semua") {
+  if (!isAdmin) {
+    where.isPublished = true;
+  } else if (status && status !== "Semua") {
     where.isPublished = status === "Terbit" || status === "published" || status === "true";
   }
 
@@ -73,10 +75,12 @@ export const getBeritaList = async (query = {}) => {
     ];
   }
 
-  const take = limit ? parseInt(limit, 10) : undefined;
+  const parsedLimit = parseInt(limit, 10);
+  const take = Number.isInteger(parsedLimit) && parsedLimit > 0 ? Math.min(parsedLimit, 50) : 50;
 
   const items = await prisma.berita.findMany({
     where,
+    take,
     orderBy: { tanggal: "desc" },
   });
 
@@ -86,12 +90,13 @@ export const getBeritaList = async (query = {}) => {
     formatted = formatted.filter((item) => item.kategoriKey === targetKey);
   }
 
-  return take ? formatted.slice(0, take) : formatted;
+  return formatted;
 };
 
 export const getBeritaPage = async () => {
   const rawItems = await prisma.berita.findMany({
     where: { isPublished: true },
+    take: 50,
     orderBy: { tanggal: "desc" },
   });
 
@@ -141,14 +146,14 @@ export const getBeritaPage = async () => {
   };
 };
 
-export const getBeritaDetail = async (identifier) => {
+export const getBeritaDetail = async (identifier, isAdmin = false) => {
   const article = await prisma.berita.findFirst({
     where: {
       OR: [{ id: identifier }, { slug: identifier }],
     },
   });
 
-  if (!article) {
+  if (!article || (!isAdmin && !article.isPublished)) {
     throw new AppError("Artikel berita tidak ditemukan.", 404);
   }
 
