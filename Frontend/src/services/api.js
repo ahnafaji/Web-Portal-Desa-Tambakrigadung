@@ -1,7 +1,7 @@
 import * as mock from "../data/mock.js";
 
-const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
-const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api/v1";
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === "false";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 const APP_BASE_URL = import.meta.env.BASE_URL;
 
 const delay = (data, ms = 300) => new Promise((resolve) => setTimeout(() => resolve(data), ms));
