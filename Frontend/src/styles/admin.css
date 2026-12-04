@@ -1284,13 +1284,28 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--sp-2);
+  min-width: 0;
+  max-width: 100%;
 }
 .admin-pdf-info {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 240px;
+}
+.admin-pdf-info > div {
+  min-width: 0;
+  flex: 1;
+}
+.admin-pdf-info strong {
+  display: block;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .admin-pdf-badge {
+  flex-shrink: 0;
   width: 42px;
   height: 42px;
   border-radius: var(--radius-sm);
@@ -1568,9 +1583,10 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 9999px;
+  border-radius: 8px;
   font-size: 11.5px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .adm-badge--green {
