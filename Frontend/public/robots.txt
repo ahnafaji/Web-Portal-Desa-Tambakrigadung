@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+
+Sitemap: https://Official-Website-Desa-Tambakrigadung.netlify.app/sitemap.xml
